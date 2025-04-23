@@ -1,0 +1,509 @@
+#include "engine.h"
+#include <cstdlib>
+#include <ctime>
+
+// Game state screens
+enum state {start, play, lose, end};
+state screen;
+
+// Variables to keep track of score
+int scoreCount = 0;
+int bestScore = 0;
+
+const color skyBlue(135/255.0, 206/255.0, 250/255.0);
+const color grassGreen(26/255.0, 176/255.0, 56/255.0);
+const color darkGreen(27/255.0, 81/255.0, 45/255.0);
+const color white(1, 1, 1);
+const color brickRed(201/255.0, 20/255.0, 20/255.0);
+const color darkBlue(1/255.0, 110/255.0, 214/255.0);
+const color black(0, 0, 0);
+const color magenta(1, 0, 1);
+const color lightGreen(144/255.0, 238/255.0, 144/255.0);
+const color sageGreen(103/255.0, 146/255.0, 103/255.0);
+const color lightPink(1, 183/255.0, 206/255.0);
+
+// Colors
+color originalFill, hoverFill, pressFill;
+
+Engine::Engine() : keys() {
+    this->initWindow();
+    this->initShaders();
+    this->initShapes();
+
+    originalFill = {1, 0, 1, 1};
+    hoverFill.vec = originalFill.vec + vec4{0.5, 0.5, 0.5, 0};
+    pressFill.vec = originalFill.vec - vec4{0.5, 0.5, 0.5, 0};
+}
+
+Engine::~Engine() {}
+
+unsigned int Engine::initWindow(bool debug) {
+    // glfw: initialize and configure
+    glfwInit();
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+#ifdef __APPLE__
+    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_FALSE);
+#endif
+    glfwWindowHint(GLFW_RESIZABLE, false);
+
+    window = glfwCreateWindow(width, height, "engine", nullptr, nullptr);
+    glfwMakeContextCurrent(window);
+
+    // glad: load all OpenGL function pointers
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+        cout << "Failed to initialize GLAD" << endl;
+        return -1;
+    }
+
+    // OpenGL configuration
+    glViewport(0, 0, width, height);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glfwSwapInterval(1);
+
+    return 0;
+}
+
+void Engine::initShaders() {
+    // Load shader manager
+    shaderManager = make_unique<ShaderManager>();
+
+    // Load shader into shader manager and retrieve it
+    shapeShader = this->shaderManager->loadShader("../res/shaders/shape.vert", "../res/shaders/shape.frag",  nullptr, "shape");
+
+    // Configure text shader and renderer
+    textShader = shaderManager->loadShader("../res/shaders/text.vert", "../res/shaders/text.frag", nullptr, "text");
+    fontRenderer = make_unique<FontRenderer>(shaderManager->getShader("text"), "../res/fonts/MxPlus_IBM_BIOS.ttf", 24);
+
+    // Set uniforms that never change
+    textShader.setVector2f("vertex", vec4(100, 100, .5, .5));
+    shapeShader.use();
+    shapeShader.setMatrix4("projection", this->PROJECTION);
+}
+
+void Engine::initShapes() {
+    // Init user
+    user = make_unique<Rect>(shapeShader, vec2(width/2, height/2), vec2(64, 64), white);
+
+    // Init grass
+    grass = make_unique<Rect>(shapeShader, vec2(width/2, 100/2), vec2(width, 100), lightGreen);
+
+    // Init mountains
+    mountains.push_back(make_unique<Triangle>(shapeShader, vec2(width/4, 300), vec2(width, 400), darkGreen));
+    mountains.push_back(make_unique<Triangle>(shapeShader, vec2(2*width/3, 300), vec2(width, 500), darkGreen));
+
+    // Init clouds
+    clouds.push_back(Cloud(shapeShader, vec2(200, 500)));
+    clouds.push_back(Cloud(shapeShader, vec2(400, 520)));
+    clouds.push_back(Cloud(shapeShader, vec2(325, 480)));
+
+    // Init end screen components
+    restartButton = make_unique<Rect>(shapeShader, vec2{width/2,height/2 - 50}, vec2{150, 50}, magenta);
+    scoreBox = make_unique<Rect>(shapeShader, vec2{width/2,height/2 + 100}, vec2{150, 200}, color{144/255.0, 238/255.0, 144/255.0, 1});
+
+    // Init top and bottom obstacles
+    float gapHeight = 300.0f;
+    int totalObstWidth = 0;
+    vec2 topObstSize;
+    vec2 bottomObstSize;
+    srand(time(0));
+    while (totalObstWidth < width + 500) {
+        // Top obstacle height between 50-300
+        topObstSize.y = rand() % 301 + 50;
+        // Top obstacle width
+        topObstSize.x = 80;
+        // Push top obstacles to vector
+        topObst.push_back(make_unique<Rect>(shapeShader,
+                                               vec2(totalObstWidth + (topObstSize.x / 2.0) + 1000, // this line makes the obstacles start off-screen
+                                                    (height - topObstSize.y / 2.0)),
+                                               topObstSize, lightPink));
+        // Bottom obstacle width
+        bottomObstSize.x = 80;
+        // Bottom obstacle height based off of top obstacle height
+        bottomObstSize.y = height - topObstSize.y - gapHeight;
+        // Push bottom obstacles to vector
+        bottomObst.push_back(make_unique<Rect>(shapeShader,
+                                               vec2(totalObstWidth + (bottomObstSize.x / 2.0) + 1000, // this line makes the obstacles start off-screen
+                                                    ((bottomObstSize.y / 2.0) + 100)),
+                                               bottomObstSize, lightPink));
+        // The width between each obstacle
+        totalObstWidth += topObstSize.x + 200;
+    }
+}
+
+void Engine::processInput() {
+    glfwPollEvents();
+
+    // Set keys to true if pressed, false if released
+    for (int key = 0; key < 1024; ++key) {
+        if (glfwGetKey(window, key) == GLFW_PRESS)
+            keys[key] = true;
+        else if (glfwGetKey(window, key) == GLFW_RELEASE)
+            keys[key] = false;
+    }
+
+    // Close window if escape key is pressed
+    if (keys[GLFW_KEY_ESCAPE])
+        glfwSetWindowShouldClose(window, true);
+
+    // Mouse position saved to check for collisions
+    glfwGetCursorPos(window, &MouseX, &MouseY);
+
+    // Mouse position is inverted because the origin of the window is in the top left corner
+    MouseY = height - MouseY; // invert y-axis of mouse position
+    bool buttonOverlapsMouse = restartButton->isOverlappingPoint(*restartButton, vec2(MouseX, MouseY));
+
+    // Variables to keep track of whether the user clicked the mouse or jumped
+    bool mousePressed = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
+    bool userPressedJump = mousePressed || glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS;
+
+    // Process input differently depending on game state
+    if (screen == start) {
+        // Start the game when user clicks the mouse or presses space
+        if (mousePressed || keys[GLFW_KEY_SPACE]) {
+            screen = play;
+        }
+    }
+    else if (screen == end) {
+        // If user hovers over restart button, highlight; if they click, reset game back to start screen
+        if (buttonOverlapsMouse) {
+            restartButton->setColor(hoverFill);
+            if (mousePressed) {
+                restartButton->setColor(pressFill);
+            }
+            if (mousePressedLastFrame && !mousePressed) {
+                screen = start;
+            }
+        } else {
+            restartButton->setColor(originalFill);
+        }
+    }
+    // Save mousePressed and userJumped for next frame
+    mousePressedLastFrame = mousePressed;
+    userJumpedThisFrame = userPressedJump && !userJumpedLastFrame;
+    userJumpedLastFrame = userPressedJump;
+}
+
+// TODO: Figure out how to make obstacles move faster over time
+void Engine::update() {
+    // Calculate delta time
+    float currentFrame = glfwGetTime();
+    deltaTime = currentFrame - lastFrame;
+    lastFrame = currentFrame;
+    // Calculate velocity and gravity (framerate dependent)
+    float velocity = vertSpeed * deltaTime;
+    float gravity = fallingConstant * deltaTime;
+
+    // Update code differently depending on game state
+    if (screen == start) {
+        // Update clouds
+        for (Cloud& c : clouds) {
+            c.moveXWithinBounds(-1, width);
+        }
+        // Reset user position after restarting game
+        user->setPos(vec2(width/2, height/2));
+        // Reset user bounced variable
+        hasBounced = false;
+        // Reset score
+        scoreCount = 0;
+
+        float startPosX = width + 200;
+        float gapWidth = 280.0f;
+        // Reset obstacles
+        for (int i = 0; i < topObst.size(); ++i) {
+            // Top obstacles
+            topObst[i]->setPosX(startPosX + i * gapWidth);
+            // Reset each obstacle's wasPassed value after their position is reset
+            topObst[i]->wasPassed = false;
+            // Bottom obstacles
+            bottomObst[i]->setPosX(startPosX + i * gapWidth);
+        }
+    }
+    else if (screen == play) {
+        // Update user
+        if (userJumpedThisFrame) {
+            vertSpeed = jumpSpeed; // verticle speed when the user is jumping
+        }
+        user->moveY(velocity); // update user's verticle position by adding the velocity
+        vertSpeed += gravity; // verticle speed is constantly being decreased by force of gravity
+
+        // Update clouds
+        for (Cloud& c : clouds) {
+            c.moveXWithinBounds(-1, width);
+        }
+
+        // Update top obstacles
+        for (int i = 0; i < topObst.size(); ++i) {
+            // Increase score one time after user successfully passes under top obstacle
+            if (!topObst[i]->wasPassed && user->hasPassed(*topObst[i])) {
+                scoreCount++;
+                topObst[i]->wasPassed = true;
+            }
+            // Move all the obstacles to the left
+            topObst[i]->moveX(-1.25);
+            // If an obstacle has moved off the screen
+            if (topObst[i]->getPosX() < -(topObst[i]->getSize().x/2)) {
+                // Set it to the right of the screen so that it passes through again
+                int buildingOnLeft = (topObst[i] == topObst[0]) ? topObst.size()-1 : i - 1;
+                topObst[i]->setPosX(topObst[buildingOnLeft]->getPosX() + topObst[buildingOnLeft]->getSize().x/2 + topObst[i]->getSize().x/2 + 200);
+                // Reset each obstacle's wasPassed value after they move off-screen, since they're being recycled
+                topObst[i]->wasPassed = false;
+            }
+        }
+
+        // Update bottom obstacles
+        for (int i = 0; i < bottomObst.size(); ++i) {
+            // Move all the obstacles to the left
+            bottomObst[i]->moveX(-1.25);
+            // If an obstacle has moved off the screen
+            if (bottomObst[i]->getPosX() < -(bottomObst[i]->getSize().x/2)) {
+                // Set it to the right of the screen so that it passes through again
+                int buildingOnLeft = (bottomObst[i] == bottomObst[0]) ? bottomObst.size()-1 : i - 1;
+                bottomObst[i]->setPosX(bottomObst[buildingOnLeft]->getPosX() + bottomObst[buildingOnLeft]->getSize().x/2 + bottomObst[i]->getSize().x/2 + 200);
+            }
+        }
+
+        // Collision detection for top obstacles
+        for (const unique_ptr<Rect>& o : topObst) {
+            // End game if user collides with top obstacles
+            if (o->isOverlapping(*user)) {
+                screen = lose;
+            }
+        }
+
+        // Collision detection for bottom obstacles
+        for (const unique_ptr<Rect>& o : bottomObst) {
+            // End game if user collides with bottom obstacles
+            if (o->isOverlapping(*user)) {
+                screen = lose;
+            }
+        }
+
+        // Collision detection for grass, end game if user collides with grass
+        if (grass->isOverlapping(*user)) {
+            screen = lose;
+        }
+    }
+    else if (screen == lose) {
+        // Check for high score
+        if (scoreCount > bestScore) {
+            bestScore = scoreCount;
+        }
+
+        // If user has collided with the grass, it stops on top of the grass
+        if (grass->isOverlapping(*user)) {
+            // User pos is set so it won't phase through the grass
+            user->setPosY(grass->getTop() + (user->getSizeY() / 2));
+            // User has fallen to grass so verticle speed is set to 0
+            vertSpeed = 0;
+            screen = end;
+        }
+
+        // If the user has hit a bottom obstacle, it will bounce off of it before falling to grass
+        for (const unique_ptr<Rect>& o : bottomObst) {
+            if (o->isOverlapping(*user) && !hasBounced) {
+                // User bounces with slightly less speed than a jump
+                vertSpeed = jumpSpeed * 0.85f;
+                // Make sure user only bounces once
+                hasBounced = true;
+                // Don't need to check other obstacles if user bounced
+                break;
+            }
+        }
+        // The user will continue falling after hitting an obstacle
+        vertSpeed += gravity;
+        user->moveY(velocity);
+    }
+}
+
+// TODO: Add pop-up on end screen that displays score, best score, has a leaderboard button that takes you to a leaderboard screen, and has a restart button that brings you back to the start screen
+// TODO: Figure out how to add pixel art to all shapes
+void Engine::render() {
+    glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Render differently depending on game state
+    switch (screen) {
+        case start: {
+            // Set shader to draw shapes
+            shapeShader.use();
+
+            // Draw mountains
+            for (const unique_ptr<Triangle>& m : mountains) {
+                m->setUniforms();
+                m->draw();
+            }
+
+            // Draw clouds
+            for (Cloud& c : clouds) {
+                c.setUniformsAndDraw();
+            }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
+
+            // Draw obstacles
+            for (const unique_ptr<Rect>& o : topObst) {
+                o->setUniforms();
+                o->draw();
+            }
+            for (const unique_ptr<Rect>& o : bottomObst) {
+                o->setUniforms();
+                o->draw();
+            }
+
+            // Draw user
+            user->setUniforms();
+            user->draw();
+
+            // Draw game title
+            string message = "Flutter Fairy!";
+            // (12 * message.length()) is the offset to center text. 12 pixels is the width of each character scaled by 1.
+            this->fontRenderer->renderText(message, width/2 - (12 * message.length()), 600, projection, 1, vec3{1, 1, 1});
+
+            break;
+        }
+        case play: {
+            shapeShader.use();
+
+            // Draw mountains
+            for (const unique_ptr<Triangle>& m : mountains) {
+                m->setUniforms();
+                m->draw();
+            }
+
+            // Draw clouds
+            for (Cloud& c : clouds) {
+                c.setUniformsAndDraw();
+            }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
+
+            // Draw obstacles
+            for (const unique_ptr<Rect>& o : topObst) {
+                o->setUniforms();
+                o->draw();
+            }
+            for (const unique_ptr<Rect>& o : bottomObst) {
+                o->setUniforms();
+                o->draw();
+            }
+
+            // Draw user
+            user->setUniforms();
+            user->draw();
+
+            // Draw score
+            string score = "Score: " + std::to_string(scoreCount);
+            this->fontRenderer->renderText(score, width/2 - (12 * score.length()), 30, projection, 1, vec3{1, 1, 1});
+
+            break;
+        }
+        case lose: {
+            shapeShader.use();
+
+            // Draw mountains
+            for (const unique_ptr<Triangle>& m : mountains) {
+                m->setUniforms();
+                m->draw();
+            }
+
+            // Draw clouds
+            for (Cloud& c : clouds) {
+                c.setUniformsAndDraw();
+            }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
+
+            // Draw obstacles
+            for (const unique_ptr<Rect>& o : topObst) {
+                o->setUniforms();
+                o->draw();
+            }
+            for (const unique_ptr<Rect>& o : bottomObst) {
+                o->setUniforms();
+                o->draw();
+            }
+
+            // Draw user
+            user->setUniforms();
+            user->draw();
+
+            // Draw score
+            string score = "Score: " + std::to_string(scoreCount);
+            this->fontRenderer->renderText(score, width/2 - (12 * score.length()), 30, projection, 1, vec3{1, 1, 1});
+
+            break;
+        }
+        case end: {
+            shapeShader.use();
+
+            // Draw mountains
+            for (const unique_ptr<Triangle>& m : mountains) {
+                m->setUniforms();
+                m->draw();
+            }
+
+            // Draw clouds
+            for (Cloud& c : clouds) {
+                c.setUniformsAndDraw();
+            }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
+
+            // Draw obstacles
+            for (const unique_ptr<Rect>& o : topObst) {
+                o->setUniforms();
+                o->draw();
+            }
+            for (const unique_ptr<Rect>& o : bottomObst) {
+                o->setUniforms();
+                o->draw();
+            }
+
+            // Draw user
+            user->setUniforms();
+            user->draw();
+
+            // Draw rectangle shape for the score box
+            scoreBox->setUniforms();
+            scoreBox->draw();
+            // Render score on top of box
+            string scoreMessage = "SCORE";
+            string score = std::to_string(scoreCount);
+            this->fontRenderer->renderText(scoreMessage, width/2 - (12 * scoreMessage.length()), scoreBox->getPosY() + scoreBox->getSizeY()/2 - 10, projection, 1, vec3{1, 1, 1});
+            this->fontRenderer->renderText(score, width/2 - (12 * score.length()), (scoreBox->getPosY() + scoreBox->getSizeY()/2) - 50, projection, 1, vec3{1, 1, 1});
+            // Render best score on top of box
+            string bestMessage = "BEST";
+            string best = std::to_string(bestScore);
+            this->fontRenderer->renderText(bestMessage, width/2 - (12 * bestMessage.length()), scoreBox->getPosY() + scoreBox->getSizeY()/2 - 120, projection, 1, vec3{1, 1, 1});
+            this->fontRenderer->renderText(best, width/2 - (12 * best.length()), (scoreBox->getPosY() + scoreBox->getSizeY()/2) - 160, projection, 1, vec3{1, 1, 1});
+
+            shapeShader.use();
+            // Draw restart button
+            restartButton->setUniforms();
+            restartButton->draw();
+            string restart = "Restart";
+            // Render font on top of button
+            fontRenderer->renderText(restart, 456, 295, projection, 0.5, vec3{1, 1, 1});
+
+            break;
+        }
+    }
+    glfwSwapBuffers(window);
+}
+
+bool Engine::shouldClose() {
+    return glfwWindowShouldClose(window);
+}
