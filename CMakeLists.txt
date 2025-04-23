@@ -50,6 +50,15 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(freetype)
 
+# Fetch cpr - C++ Requests
+FetchContent_Declare(
+        cpr
+        GIT_REPOSITORY https://github.com/libcpr/cpr.git
+        GIT_TAG 1.11.2
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(cpr)
+
 # Fetch GLAD
 FetchContent_Declare(
     glad
@@ -106,4 +115,4 @@ add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} ${PROJECT_HEADERS}
                                ${PROJECT_SHADERS} ${PROJECT_CONFIGS}
                                ${VENDORS_SOURCES} src/shapes/Cloud.cpp src/shapes/Cloud.h)
 # Include libraries
-target_link_libraries(${PROJECT_NAME} glfw glm freetype)
+target_link_libraries(${PROJECT_NAME} PRIVATE glfw glm freetype cpr::cpr)
