@@ -50,6 +50,15 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(freetype)
 
+# Use Homebrew OpenSSL path
+set(OPENSSL_ROOT_DIR "/opt/homebrew/opt/openssl@3")
+set(OPENSSL_INCLUDE_DIR "/opt/homebrew/opt/openssl@3/include")
+set(OPENSSL_LIBRARIES "${OPENSSL_ROOT_DIR}/lib")
+
+# Force cpr to use OpenSSL instead of Secure Transport
+set(CPR_FORCE_OPENSSL_BACKEND ON)
+set(CPR_ENABLE_SSL ON)
+
 # Fetch cpr - C++ Requests
 FetchContent_Declare(
         cpr
