@@ -109,6 +109,18 @@ file(GLOB PROJECT_CONFIGS CMakeLists.txt
                          .gitignore
                          .gitmodules)
 
+# Add ImGui source files
+file(GLOB IMGUI_SOURCES
+        "imgui/*.cpp"
+        "imgui/*.h"
+        "imgui/backends/imgui_impl_opengl3.cpp"  # Add the relevant backend files here
+        "imgui/backends/imgui_impl_opengl3.h"
+        "imgui/backends/imgui_impl_glfw.cpp"
+        "imgui/backends/imgui_impl_glfw.h"
+        "imgui/misc/cpp/imgui_stdlib.cpp"
+        "imgui/misc/cpp/imgui_stdlib.h"
+)
+
 # Add globs to sources
 source_group("Headers" FILES ${PROJECT_HEADERS})
 source_group("Sources" FILES ${PROJECT_SOURCES})
@@ -122,6 +134,8 @@ add_definitions(-DGLFW_INCLUDE_NONE
 # Create executable
 add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} ${PROJECT_HEADERS}
                                ${PROJECT_SHADERS} ${PROJECT_CONFIGS}
-                               ${VENDORS_SOURCES} src/shapes/Cloud.cpp src/shapes/Cloud.h)
+                               ${VENDORS_SOURCES} ${IMGUI_SOURCES})
+
+target_include_directories(${PROJECT_NAME} PRIVATE imgui imgui/backends imgui/misc/cpp)
 # Include libraries
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw glm freetype cpr::cpr)
