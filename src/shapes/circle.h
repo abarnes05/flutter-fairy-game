@@ -48,7 +48,7 @@ public:
     void draw() const override;
 
     /// @brief Computes the border of the circle, and stores the vertices in the circleVertices array.
-    void initVectors();
+    void initVectors() override;
 
     /// @brief Returns the radius of the circle
     float getRadius() const;
@@ -71,7 +71,7 @@ public:
     /// @brief Checks if two circles are overlapping
     /// @details This function is called in Engine's update function to check if any two circles are overlapping.
     bool isOverlapping(const Circle &c) const;
-    bool isOverlapping(const Shape& other) const;
+    bool isOverlapping(const Shape& other) const override;
 };
 
 
