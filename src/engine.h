@@ -5,6 +5,11 @@
 #include <memory>
 #include <iostream>
 #include <GLFW/glfw3.h>
+#include <cpr/cpr.h>
+#include <imgui.h>
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
+#include <imgui_stdlib.h>
 
 #include "shader/shaderManager.h"
 #include "font/fontRenderer.h"
@@ -13,7 +18,9 @@
 #include "shapes/shape.h"
 #include "shapes/triangle.h"
 
-using std::vector, std::unique_ptr, std::make_unique, glm::ortho, glm::mat4, glm::vec3, glm::vec4;
+using std::vector, std::unique_ptr, std::make_unique,
+      glm::ortho, glm::mat4, glm::vec3, glm::vec4,
+      cpr::Get, cpr::Post, cpr::Url, cpr::Response;
 
 /**
  * @brief The Engine class.
@@ -23,6 +30,11 @@ class Engine {
     private:
         /// @brief The actual GLFW window.
         GLFWwindow* window{};
+
+        // Our state
+        bool show_demo_window = true;
+        bool show_another_window = false;
+        ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
 
         /// @brief The width and height of the window.
         const unsigned int width = 1024, height = 768; // Window dimensions
