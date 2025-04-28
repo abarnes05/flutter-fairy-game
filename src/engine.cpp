@@ -3,7 +3,7 @@
 #include <ctime>
 
 // Game state screens
-enum state {start, play, lose, end};
+enum state {start, play, lose, end, leaderboard};
 state screen;
 
 // Variables to keep track of score
@@ -248,6 +248,80 @@ void Engine::processInput() {
         else {
             restartButton->setColor(originalFill);
             leaderboardButton->setColor(originalFill);
+        }
+    }
+    // After user clicks leaderboard button
+    else if (screen == leaderboard) {
+        restartButton->setColor(originalFill);
+        leaderboardButton->setColor(originalFill);
+
+        // Always center this window when appearing
+        ImVec2 center = ImGui::GetMainViewport()->GetCenter();
+        ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+        ImGui::SetNextWindowSize(ImVec2(600, 145), ImGuiCond_Appearing);
+
+        // GuiComponent playerNameInputBox(600, 145);
+        // if (!playerNameInputBox.createPopUp()) {
+        //     screen = end;
+        // }
+
+        ImGui::OpenPopup("Player Name?");
+
+        ImGuiStyle& style = ImGui::GetStyle();
+        style.FramePadding.y = 7.0f; // Increase vertical padding
+        if (ImGui::BeginPopupModal("Player Name?", NULL, 0))
+        {
+            ImGui::Text("To add your score to the leaderboard, enter your name below :)");
+
+            struct TextFilters {
+                // Modify character input by altering 'data->Eventchar' (ImGuiInputTextFlags_CallbackCharFilter callback)
+                static int FilterCasingSwap(ImGuiInputTextCallbackData* data)
+                {
+                    if (data->EventChar >= 'a' && data->EventChar <= 'z') {
+                        data->EventChar -= 'a' - 'A'; // Lowercase becomes uppercase
+                    }
+                    return 0;
+                }
+            };
+
+            // Make input box border black
+            ImVec4 borderColor = {0.0f, 0.0f, 0.0f, 1.0f}; // Black border color
+            float borderThickness = 1.0f; // Thickness of the border
+
+            // Push style for border color and border size
+            ImGui::PushStyleColor(ImGuiCol_Border, borderColor); // Set border color
+            ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, borderThickness); // Set border thickness
+
+            float popupWidth = ImGui::GetWindowSize().x;
+            ImGui::PushItemWidth(popupWidth - ImGui::GetStyle().WindowPadding.x * 2); // full width minus padding
+
+            static char buf4[4] = "";
+            ImGui::InputText("##source", buf4, IM_ARRAYSIZE(buf4), ImGuiInputTextFlags_CharsUppercase);
+            ImGui::PopStyleColor(1);
+            ImGui::PopStyleVar(1);
+            ImGui::PopItemWidth();
+
+            // Calculate center alignment of two buttons
+            ImVec2 buttonSize = ImVec2(120, 0);
+            float groupWidth = buttonSize.x * 2 + 50; // Two buttons + spacing
+            float centerGroup = (popupWidth - groupWidth) / 2;
+            // Move cursor to centered X before drawing the real group
+            ImGui::SetCursorPosX(centerGroup);
+
+            ImGui::BeginGroup();
+            if (ImGui::Button("Submit", ImVec2(120, 0))) {
+                ImGui::CloseCurrentPopup();
+                playerName = buf4;
+                postDataToServer(playerName, scoreCount);
+            }
+            ImGui::SetItemDefaultFocus();
+            ImGui::SameLine(0, ImGui::GetStyle().ItemInnerSpacing.x + 50);
+            if (ImGui::Button("Cancel", ImVec2(120, 0))) {
+                ImGui::CloseCurrentPopup();
+                screen = end;
+            }
+            ImGui::EndGroup();
+            ImGui::EndPopup();
         }
     }
     // Save mousePressed and userJumped for next frame
@@ -513,6 +587,67 @@ void Engine::render() {
             break;
         }
         case end: {
+            shapeShader.use();
+
+            // Draw mountains
+            for (const unique_ptr<Triangle>& m : mountains) {
+                m->setUniforms();
+                m->draw();
+            }
+
+            // Draw clouds
+            for (Cloud& c : clouds) {
+                c.setUniformsAndDraw();
+            }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
+
+            // Draw obstacles
+            for (const unique_ptr<Rect>& o : topObst) {
+                o->setUniforms();
+                o->draw();
+            }
+            for (const unique_ptr<Rect>& o : bottomObst) {
+                o->setUniforms();
+                o->draw();
+            }
+
+            // Draw user
+            user->setUniforms();
+            user->draw();
+
+            // Draw rectangle shape for the score box
+            scoreBox->setUniforms();
+            scoreBox->draw();
+            // Draw leaderboard button
+            leaderboardButton->setUniforms();
+            leaderboardButton->draw();
+            // Draw restart button
+            restartButton->setUniforms();
+            restartButton->draw();
+
+            // Render score font on top of box
+            string scoreMessage = "SCORE";
+            string score = std::to_string(scoreCount);
+            this->fontRenderer->renderText(scoreMessage, width/2 - (12 * scoreMessage.length()), scoreBox->getPosY() + scoreBox->getSizeY()/2 - 10, projection, 1, vec3{1, 1, 1});
+            this->fontRenderer->renderText(score, width/2 - (12 * score.length()), (scoreBox->getPosY() + scoreBox->getSizeY()/2) - 50, projection, 1, vec3{1, 1, 1});
+            // Render best score font on top of box
+            string bestMessage = "BEST";
+            string best = std::to_string(bestScore);
+            this->fontRenderer->renderText(bestMessage, width/2 - (12 * bestMessage.length()), scoreBox->getPosY() + scoreBox->getSizeY()/2 - 120, projection, 1, vec3{1, 1, 1});
+            this->fontRenderer->renderText(best, width/2 - (12 * best.length()), (scoreBox->getPosY() + scoreBox->getSizeY()/2) - 160, projection, 1, vec3{1, 1, 1});
+            // Render restart button font on top of button
+            string leaderboard = "ADD TO LEADERBOARD";
+            fontRenderer->renderText(leaderboard, width/2 - (12 * leaderboard.length() * 0.5), leaderboardButton->getPosY() - 5, projection, 0.5, vec3{1, 1, 1});
+            // Render restart button font on top of button
+            string restart = "RESTART";
+            fontRenderer->renderText(restart, width/2 - (12 * restart.length() * 0.5), restartButton->getPosY() - 5, projection, 0.5, vec3{1, 1, 1});
+
+            break;
+        }
+        case leaderboard: {
             shapeShader.use();
 
             // Draw mountains
