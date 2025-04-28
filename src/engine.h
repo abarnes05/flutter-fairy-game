@@ -112,9 +112,11 @@ public:
         /// @details Displays/renders objects on the screen.
         void render();
 
-        /* deltaTime variables */
-        float deltaTime = 0.0f; // Time between current frame and last frame
-        float lastFrame = 0.0f; // Time of last frame (used to calculate deltaTime)
+    bool postDataToServer(const string& playerName, int playerScore);
+
+    /* deltaTime variables */
+    float deltaTime = 0.0f; // Time between current frame and last frame
+    float lastFrame = 0.0f; // Time of last frame (used to calculate deltaTime)
 
         /// @brief Returns true if the window should close.
         /// @details (Wrapper for glfwWindowShouldClose()).

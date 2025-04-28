@@ -571,6 +571,22 @@ void Engine::render() {
     glfwSwapBuffers(window);
 }
 
+bool Engine::postDataToServer(const string& playerName, int playerScore) {
+    // Store data in a JSON object
+    json dataJSON;
+    dataJSON["player_name"] = playerName;
+    dataJSON["score"] = playerScore;
+
+    // Convert JSON object to a string
+    string dataString = dataJSON.dump();
+    cpr::Response r = cpr::Post(cpr::Url{"https://alexia.tibs.gay//post-score"},
+                                cpr::Body{dataString},
+                                cpr::Header{{"Content-Type", "application/json"}});
+    cout << "Response: " << r.text << endl;
+
+    return r.status_code == 201;
+}
+
 bool Engine::shouldClose() {
     return glfwWindowShouldClose(window);
 }
