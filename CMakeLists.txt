@@ -68,6 +68,14 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(cpr)
 
+# Fetch nlohmann JSON
+FetchContent_Declare(
+        json
+        URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(json)
+
 # Fetch GLAD
 FetchContent_Declare(
     glad
@@ -138,4 +146,4 @@ add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} ${PROJECT_HEADERS}
 
 target_include_directories(${PROJECT_NAME} PRIVATE imgui imgui/backends imgui/misc/cpp)
 # Include libraries
-target_link_libraries(${PROJECT_NAME} PRIVATE glfw glm freetype cpr::cpr)
+target_link_libraries(${PROJECT_NAME} PRIVATE glfw glm freetype cpr::cpr nlohmann_json::nlohmann_json)
