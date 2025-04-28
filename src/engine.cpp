@@ -116,8 +116,9 @@ void Engine::initShapes() {
     clouds.push_back(Cloud(shapeShader, vec2(325, 480)));
 
     // Init end screen components
-    restartButton = make_unique<Rect>(shapeShader, vec2{width/2,height/2 - 50}, vec2{150, 50}, magenta);
-    scoreBox = make_unique<Rect>(shapeShader, vec2{width/2,height/2 + 100}, vec2{150, 200}, color{144/255.0, 238/255.0, 144/255.0, 1});
+    leaderboardButton = make_unique<Rect>(shapeShader, vec2{width/2,height/2 - 15}, vec2{230, 50}, magenta);
+    restartButton = make_unique<Rect>(shapeShader, vec2{width/2,height/2 - 90}, vec2{150, 50}, magenta);
+    scoreBox = make_unique<Rect>(shapeShader, vec2{width/2,height/2 + 130}, vec2{150, 200}, color{144/255.0, 238/255.0, 144/255.0, 1});
 
     // Init top and bottom obstacles
     float gapHeight = 300.0f;
@@ -209,7 +210,8 @@ void Engine::processInput() {
 
     // Mouse position is inverted because the origin of the window is in the top left corner
     MouseY = height - MouseY; // invert y-axis of mouse position
-    bool buttonOverlapsMouse = restartButton->isOverlappingPoint(*restartButton, vec2(MouseX, MouseY));
+    bool rButtonOverlapsMouse = restartButton->isOverlappingPoint(*restartButton, vec2(MouseX, MouseY));
+    bool lButtonOverlapsMouse = leaderboardButton->isOverlappingPoint(*leaderboardButton, vec2(MouseX, MouseY));
 
     // Variables to keep track of whether the user clicked the mouse or jumped
     bool mousePressed = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
@@ -224,7 +226,7 @@ void Engine::processInput() {
     }
     else if (screen == end) {
         // If user hovers over restart button, highlight; if they click, reset game back to start screen
-        if (buttonOverlapsMouse) {
+        if (rButtonOverlapsMouse) {
             restartButton->setColor(hoverFill);
             if (mousePressed) {
                 restartButton->setColor(pressFill);
@@ -232,8 +234,20 @@ void Engine::processInput() {
             if (mousePressedLastFrame && !mousePressed) {
                 screen = start;
             }
-        } else {
+        }
+        // If user hovers over leaderboard button, highlight; if they click, game state switches to leaderboard screen
+        else if (lButtonOverlapsMouse) {
+            leaderboardButton->setColor(hoverFill);
+            if (mousePressed) {
+                leaderboardButton->setColor(pressFill);
+            }
+            if (mousePressedLastFrame && !mousePressed) {
+                screen = leaderboard;
+            }
+        }
+        else {
             restartButton->setColor(originalFill);
+            leaderboardButton->setColor(originalFill);
         }
     }
     // Save mousePressed and userJumped for next frame
@@ -533,24 +547,29 @@ void Engine::render() {
             // Draw rectangle shape for the score box
             scoreBox->setUniforms();
             scoreBox->draw();
-            // Render score on top of box
+            // Draw leaderboard button
+            leaderboardButton->setUniforms();
+            leaderboardButton->draw();
+            // Draw restart button
+            restartButton->setUniforms();
+            restartButton->draw();
+
+            // Render score font on top of box
             string scoreMessage = "SCORE";
             string score = std::to_string(scoreCount);
             this->fontRenderer->renderText(scoreMessage, width/2 - (12 * scoreMessage.length()), scoreBox->getPosY() + scoreBox->getSizeY()/2 - 10, projection, 1, vec3{1, 1, 1});
             this->fontRenderer->renderText(score, width/2 - (12 * score.length()), (scoreBox->getPosY() + scoreBox->getSizeY()/2) - 50, projection, 1, vec3{1, 1, 1});
-            // Render best score on top of box
+            // Render best score font on top of box
             string bestMessage = "BEST";
             string best = std::to_string(bestScore);
             this->fontRenderer->renderText(bestMessage, width/2 - (12 * bestMessage.length()), scoreBox->getPosY() + scoreBox->getSizeY()/2 - 120, projection, 1, vec3{1, 1, 1});
             this->fontRenderer->renderText(best, width/2 - (12 * best.length()), (scoreBox->getPosY() + scoreBox->getSizeY()/2) - 160, projection, 1, vec3{1, 1, 1});
-
-            shapeShader.use();
-            // Draw restart button
-            restartButton->setUniforms();
-            restartButton->draw();
-            string restart = "Restart";
-            // Render font on top of button
-            fontRenderer->renderText(restart, 456, 295, projection, 0.5, vec3{1, 1, 1});
+            // Render restart button font on top of button
+            string leaderboard = "ADD TO LEADERBOARD";
+            fontRenderer->renderText(leaderboard, width/2 - (12 * leaderboard.length() * 0.5), leaderboardButton->getPosY() - 5, projection, 0.5, vec3{1, 1, 1});
+            // Render restart button font on top of button
+            string restart = "RESTART";
+            fontRenderer->renderText(restart, width/2 - (12 * restart.length() * 0.5), restartButton->getPosY() - 5, projection, 0.5, vec3{1, 1, 1});
 
             break;
         }
