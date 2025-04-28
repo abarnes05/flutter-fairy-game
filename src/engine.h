@@ -7,9 +7,7 @@
 #include <GLFW/glfw3.h>
 #include <cpr/cpr.h>
 #include <imgui.h>
-#include "imgui_impl_glfw.h"
-#include "imgui_impl_opengl3.h"
-#include <imgui_stdlib.h>
+#include <nlohmann/json.hpp>
 
 #include "shader/shaderManager.h"
 #include "font/fontRenderer.h"
@@ -21,6 +19,7 @@
 using std::vector, std::unique_ptr, std::make_unique,
       glm::ortho, glm::mat4, glm::vec3, glm::vec4,
       cpr::Get, cpr::Post, cpr::Url, cpr::Response;
+using json = nlohmann::json;
 
 /**
  * @brief The Engine class.
@@ -78,10 +77,14 @@ class Engine {
         float jumpSpeed = 300.0f; // verticle speed when jumping
         float fallingConstant = -1500.0f; // gravity (pulls user down)
 
-    public:
-        /// @brief Constructor for the Engine class.
-        /// @details Initializes window and shaders.
-        Engine();
+    // Variables to hold the player name received from user input, and that player's score
+    string playerName;
+    int playerScore;
+
+public:
+    /// @brief Constructor for the Engine class.
+    /// @details Initializes window and shaders.
+    Engine();
 
         /// @brief Destructor for the Engine class.
         ~Engine();
