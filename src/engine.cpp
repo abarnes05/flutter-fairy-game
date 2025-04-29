@@ -242,6 +242,7 @@ void Engine::processInput() {
                 leaderboardButton->setColor(pressFill);
             }
             if (mousePressedLastFrame && !mousePressed) {
+                shouldPopupOpen = true;
                 screen = leaderboard;
             }
         }
@@ -265,7 +266,10 @@ void Engine::processInput() {
         //     screen = end;
         // }
 
-        ImGui::OpenPopup("Player Name?");
+        if (shouldPopupOpen) {
+            ImGui::OpenPopup("Player Name?");
+            shouldPopupOpen = false;
+        }
 
         ImGuiStyle& style = ImGui::GetStyle();
         style.FramePadding.y = 7.0f; // Increase vertical padding
