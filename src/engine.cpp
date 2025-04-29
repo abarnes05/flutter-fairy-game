@@ -507,7 +507,6 @@ void Engine::update() {
     }
 }
 
-// TODO: Add pop-up on end screen that displays score, best score, has a leaderboard button that takes you to a leaderboard screen, and has a restart button that brings you back to the start screen
 // TODO: Figure out how to add pixel art to all shapes
 void Engine::render() {
     glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
@@ -768,7 +767,7 @@ bool Engine::postDataToServer(const string& playerName, int playerScore) {
 
     // Convert JSON object to a string
     string dataString = dataJSON.dump();
-    cpr::Response r = cpr::Post(cpr::Url{"https://alexia.tibs.gay//post-score"},
+    cpr::Response r = cpr::Post(cpr::Url{"https://alexia.tibs.gay/post-score"},
                                 cpr::Body{dataString},
                                 cpr::Header{{"Content-Type", "application/json"}});
     cout << "Response: " << r.text << endl;
