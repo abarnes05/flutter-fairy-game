@@ -333,6 +333,41 @@ void Engine::processInput() {
             ImGui::EndGroup();
             ImGui::EndPopup();
         }
+        // TODO: make it so score has to be at least 1
+        // TODO: resize columns and rows in table, add button to go back to end screen
+        // Create Leaderboard Window
+        if (shouldLeaderboardWindowOpen) {
+            // Always center this window when appearing
+            ImVec2 center = ImGui::GetMainViewport()->GetCenter();
+            ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+            ImGui::SetNextWindowSize(ImVec2(600, 400), ImGuiCond_Appearing);
+            ImGuiIO& io = ImGui::GetIO(); (void)io;
+            io.FontGlobalScale = 1.7f;
+
+            ImGui::Begin("Leaderboard", NULL, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
+
+            if (ImGui::BeginTable("Leaderboard", 3, ImGuiTableFlags_Borders))
+            {
+                ImGui::TableSetupColumn("Rank");
+                ImGui::TableSetupColumn("Player");
+                ImGui::TableSetupColumn("Score");
+                ImGui::TableHeadersRow();
+
+                // Populate 1st column w/ player rank (1-10), 2nd column w/ player names, and 3rd column w/ player scores
+                int playerRank = 1;
+                for (const auto& entry : leaderboardData) {
+                    ImGui::TableNextRow();
+                    ImGui::TableSetColumnIndex(0);
+                    ImGui::Text("%d", playerRank++);
+                    ImGui::TableSetColumnIndex(1);
+                    ImGui::Text("%s", entry.first.c_str());
+                    ImGui::TableSetColumnIndex(2);
+                    ImGui::Text("%d", entry.second);
+                }
+                ImGui::EndTable();
+            }
+            ImGui::End();
+        }
     }
     // Save mousePressed and userJumped for next frame
     mousePressedLastFrame = mousePressed;
