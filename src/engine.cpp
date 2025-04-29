@@ -731,6 +731,25 @@ bool Engine::postDataToServer(const string& playerName, int playerScore) {
     return r.status_code == 201;
 }
 
+void Engine::getDataFromServer() {
+    leaderboardData.clear();
+    cpr::Response r = cpr::Get(cpr::Url{"https://alexia.tibs.gay/leaderboard"});
+    cout << "Response: " << r.text << endl;
+    string dataString = r.text;
+
+    json dataArray = json::parse(dataString);
+    cout << dataArray << endl;
+
+    int numJObj = dataArray.size();
+    cout << numJObj << endl;
+
+    for (auto& jObj : dataArray) {
+        string name = jObj["player_name"];
+        int score = jObj["score"];
+        leaderboardData.push_back({name, score});
+    }
+}
+
 bool Engine::shouldClose() {
     return glfwWindowShouldClose(window);
 }

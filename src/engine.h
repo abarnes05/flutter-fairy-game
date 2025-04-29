@@ -117,6 +117,7 @@ public:
     void render();
 
     bool postDataToServer(const string& playerName, int playerScore);
+    void getDataFromServer();
 
     /* deltaTime variables */
     float deltaTime = 0.0f; // Time between current frame and last frame
