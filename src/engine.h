@@ -4,6 +4,8 @@
 #include <vector>
 #include <memory>
 #include <iostream>
+#include <utility>
+#include <string>
 #include <GLFW/glfw3.h>
 #include <cpr/cpr.h>
 #include <imgui.h>
@@ -16,7 +18,7 @@
 #include "shapes/shape.h"
 #include "shapes/triangle.h"
 
-using std::vector, std::unique_ptr, std::make_unique,
+using std::vector, std:: pair, std::unique_ptr, std::make_unique,
       glm::ortho, glm::mat4, glm::vec3, glm::vec4,
       cpr::Get, cpr::Post, cpr::Url, cpr::Response;
 using json = nlohmann::json;
@@ -81,6 +83,7 @@ private:
     // Variables to hold the player name received from user input, and that player's score
     string playerName;
     int playerScore;
+    vector<pair<string, int>> leaderboardData;
 
 public:
     /// @brief Constructor for the Engine class.
