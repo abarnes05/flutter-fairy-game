@@ -276,6 +276,7 @@ void Engine::processInput() {
         if (ImGui::BeginPopupModal("Player Name?", NULL, 0))
         {
             ImGui::Text("To add your score to the leaderboard, enter your name below :)");
+            ImGui::Text("* must enter at least 1 char to submit");
 
             struct TextFilters {
                 // Modify character input by altering 'data->Eventchar' (ImGuiInputTextFlags_CallbackCharFilter callback)
@@ -300,7 +301,7 @@ void Engine::processInput() {
             ImGui::PushItemWidth(popupWidth - ImGui::GetStyle().WindowPadding.x * 2); // full width minus padding
 
             static char buf4[4] = "";
-            ImGui::InputText("##source", buf4, IM_ARRAYSIZE(buf4), ImGuiInputTextFlags_CharsUppercase);
+            ImGui::InputText("##source", buf4, IM_ARRAYSIZE(buf4), ImGuiInputTextFlags_CharsUppercase | ImGuiInputTextFlags_CharsNoBlank);
             ImGui::PopStyleColor(1);
             ImGui::PopStyleVar(1);
             ImGui::PopItemWidth();
@@ -314,10 +315,15 @@ void Engine::processInput() {
 
             ImGui::BeginGroup();
             if (ImGui::Button("Submit", ImVec2(120, 0))) {
-                ImGui::CloseCurrentPopup();
-                playerName = buf4;
-                postDataToServer(playerName, scoreCount);
+                if (strlen(buf4) > 0) {
+                    playerName = buf4;
+                    postDataToServer(playerName, scoreCount);
+                    getDataFromServer();
+                    shouldLeaderboardWindowOpen = true;
+                    ImGui::CloseCurrentPopup();
+                }
             }
+
             ImGui::SetItemDefaultFocus();
             ImGui::SameLine(0, ImGui::GetStyle().ItemInnerSpacing.x + 50);
             if (ImGui::Button("Cancel", ImVec2(120, 0))) {
