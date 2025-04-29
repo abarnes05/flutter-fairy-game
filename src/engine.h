@@ -69,11 +69,14 @@ private:
     Shader shapeShader;
     Shader textShader;
 
+    // Tracking variables
     double MouseX, MouseY;
     bool mousePressedLastFrame = false;
     bool userJumpedThisFrame = false;
     bool userJumpedLastFrame = false;
     bool hasBounced = false;
+    bool shouldPopupOpen = false;
+    bool shouldLeaderboardWindowOpen = false;
 
     // Physics variables
     float vertSpeed = 0.0f; // verticle speed
