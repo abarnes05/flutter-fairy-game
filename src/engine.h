@@ -117,8 +117,8 @@ public:
     /// @details Displays/renders objects on the screen.
     void render();
 
-    bool postDataToServer(const string& playerName, int playerScore);
-    void getDataFromServer();
+    /// @brief Terminates the GLFW window and the ImGui window
+    void cleanup();
 
     /* deltaTime variables */
     float deltaTime = 0.0f; // Time between current frame and last frame
