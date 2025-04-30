@@ -51,6 +51,7 @@ private:
     /// @details Initialized in initShaders()
     unique_ptr<FontRenderer> fontRenderer;
 
+    unique_ptr<GUIManager> guiManager;
     // Shapes
     unique_ptr<Rect> user;
     unique_ptr<Rect> grass;
@@ -61,10 +62,6 @@ private:
     unique_ptr<Rect> scoreBox;
     unique_ptr<Rect> leaderboardButton;
     unique_ptr<Rect> restartButton;
-
-    // Shaders
-    Shader shapeShader;
-    Shader textShader;
 
     // Tracking variables
     double MouseX, MouseY;
