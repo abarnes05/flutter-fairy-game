@@ -7,9 +7,7 @@
 #include <utility>
 #include <string>
 #include <GLFW/glfw3.h>
-#include <cpr/cpr.h>
 #include <imgui.h>
-#include <nlohmann/json.hpp>
 
 #include "shader/shaderManager.h"
 #include "font/fontRenderer.h"
@@ -19,10 +17,8 @@
 #include "shapes/triangle.h"
 #include "guiComponent.h"
 
-using std::vector, std:: pair, std::unique_ptr, std::make_unique,
-      glm::ortho, glm::mat4, glm::vec3, glm::vec4,
-      cpr::Get, cpr::Post, cpr::Url, cpr::Response;
-using json = nlohmann::json;
+using std::vector, std::pair, std::unique_ptr, std::make_unique,
+      glm::ortho, glm::mat4, glm::vec3, glm::vec;
 
 /**
  * @brief The Engine class.
