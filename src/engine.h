@@ -17,6 +17,7 @@
 #include "shapes/rect.h"
 #include "shapes/shape.h"
 #include "shapes/triangle.h"
+#include "guiComponent.h"
 
 using std::vector, std:: pair, std::unique_ptr, std::make_unique,
       glm::ortho, glm::mat4, glm::vec3, glm::vec4,
