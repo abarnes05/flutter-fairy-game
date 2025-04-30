@@ -83,6 +83,15 @@ private:
     vector<pair<string, int>> leaderboardData;
 
 public:
+    // Game state screens
+    enum State {Start, Play, Lose, End, Leaderboard};
+    State screen;
+
+    // Variables to keep track of score
+    int scoreCount = 0;
+    int bestScore = 0;
+    int lastSubmittedScore = 0;
+
     /// @brief Constructor for the Engine class.
     /// @details Initializes window and shaders.
     Engine();
