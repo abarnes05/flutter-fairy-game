@@ -77,6 +77,7 @@ private:
     bool hasBounced = false;
     bool shouldPopupOpen = false;
     bool shouldLeaderboardWindowOpen = false;
+    int lastSubmittedScore = 0;
 
     // Physics variables
     float vertSpeed = 0.0f; // verticle speed
