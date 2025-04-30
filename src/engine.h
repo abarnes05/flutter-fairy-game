@@ -15,7 +15,7 @@
 #include "shapes/rect.h"
 #include "shapes/shape.h"
 #include "shapes/triangle.h"
-#include "guiComponent.h"
+#include "guiManager.h"
 
 using std::vector, std::pair, std::unique_ptr, std::make_unique,
       glm::ortho, glm::mat4, glm::vec3, glm::vec;
@@ -72,9 +72,6 @@ private:
     bool userJumpedThisFrame = false;
     bool userJumpedLastFrame = false;
     bool hasBounced = false;
-    bool shouldPopupOpen = false;
-    bool shouldLeaderboardWindowOpen = false;
-    int lastSubmittedScore = 0;
 
     // Physics variables
     float vertSpeed = 0.0f; // verticle speed
