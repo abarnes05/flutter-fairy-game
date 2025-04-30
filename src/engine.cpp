@@ -350,7 +350,7 @@ void Engine::processInput() {
             // Always center this window when appearing
             ImVec2 center = ImGui::GetMainViewport()->GetCenter();
             ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-            ImGui::SetNextWindowSize(ImVec2(600, 400), ImGuiCond_Appearing);
+            ImGui::SetNextWindowSize(ImVec2(600, 405), ImGuiCond_Appearing);
             ImGuiIO& io = ImGui::GetIO(); (void)io;
             io.FontGlobalScale = 1.7f;
 
@@ -375,6 +375,14 @@ void Engine::processInput() {
                     ImGui::Text("%d", entry.second);
                 }
                 ImGui::EndTable();
+            }
+
+            float centerButton = (ImGui::GetWindowWidth() - 120) / 2;
+            ImGui::SetCursorPosX(centerButton);
+            if (ImGui::Button("Back", ImVec2(120, 0))) {
+                shouldLeaderboardWindowOpen = false;
+                screen = end;
+                io.FontGlobalScale = 1.3f;
             }
             ImGui::End();
         }
