@@ -29,9 +29,6 @@ private:
     /// @brief The actual GLFW window.
     GLFWwindow* window{};
 
-    // Our state
-    bool show_demo_window = true;
-    bool show_another_window = false;
     ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
 
     /// @brief The width and height of the window.
@@ -52,6 +49,11 @@ private:
     unique_ptr<FontRenderer> fontRenderer;
 
     unique_ptr<GUIManager> guiManager;
+
+    // Shaders
+    Shader shapeShader;
+    Shader textShader;
+
     // Shapes
     unique_ptr<Rect> user;
     unique_ptr<Rect> grass;
