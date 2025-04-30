@@ -75,6 +75,7 @@ unsigned int Engine::initWindow(bool debug) {
 
     // Dear ImGui: Setup style
     ImGui::StyleColorsLight();
+    GuiComponent::setupCustomStyle();
 
     // Dear ImGui: Setup Platform/Renderer backends
     ImGui_ImplGlfw_InitForOpenGL(window, true);
