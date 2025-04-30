@@ -2,14 +2,6 @@
 #include <cstdlib>
 #include <ctime>
 
-// Game state screens
-enum state {start, play, lose, end, leaderboard};
-state screen;
-
-// Variables to keep track of score
-int scoreCount = 0;
-int bestScore = 0;
-
 const color skyBlue(135/255.0, 206/255.0, 250/255.0);
 const color grassGreen(26/255.0, 176/255.0, 56/255.0);
 const color darkGreen(27/255.0, 81/255.0, 45/255.0);
@@ -219,13 +211,13 @@ void Engine::processInput() {
     bool userPressedJump = mousePressed || glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS;
 
     // Process input differently depending on game state
-    if (screen == start) {
+    if (screen == Start) {
         // Start the game when user clicks the mouse or presses space
         if (mousePressed || keys[GLFW_KEY_SPACE]) {
-            screen = play;
+            screen = Play;
         }
     }
-    else if (screen == end) {
+    else if (screen == End) {
         // If user hovers over restart button, highlight; if they click, reset game back to start screen
         if (rButtonOverlapsMouse) {
             restartButton->setColor(hoverFill);
@@ -233,7 +225,7 @@ void Engine::processInput() {
                 restartButton->setColor(pressFill);
             }
             if (mousePressedLastFrame && !mousePressed) {
-                screen = start;
+                screen = Start;
             }
         }
         // If user hovers over leaderboard button, highlight; if they click, game state switches to leaderboard screen
@@ -246,6 +238,7 @@ void Engine::processInput() {
             if (mousePressedLastFrame && !mousePressed) {
                 shouldPopupOpen = true;
                 screen = leaderboard;
+                screen = Leaderboard;
             }
         }
         else {
@@ -254,7 +247,7 @@ void Engine::processInput() {
         }
     }
     // After user clicks leaderboard button
-    else if (screen == leaderboard) {
+    else if (screen == Leaderboard) {
         // Set buttons back to their original color and stop detecting user input for them
         restartButton->setColor(originalFill);
         leaderboardButton->setColor(originalFill);
@@ -419,7 +412,7 @@ void Engine::update() {
     float gravity = fallingConstant * deltaTime;
 
     // Update code differently depending on game state
-    if (screen == start) {
+    if (screen == Start) {
         // Update clouds
         for (Cloud& c : clouds) {
             c.moveXWithinBounds(-1, width);
@@ -443,7 +436,7 @@ void Engine::update() {
             bottomObst[i]->setPosX(startPosX + i * gapWidth);
         }
     }
-    else if (screen == play) {
+    else if (screen == Play) {
         // Update user
         if (userJumpedThisFrame) {
             vertSpeed = jumpSpeed; // verticle speed when the user is jumping
@@ -491,7 +484,7 @@ void Engine::update() {
         for (const unique_ptr<Rect>& o : topObst) {
             // End game if user collides with top obstacles
             if (o->isOverlapping(*user)) {
-                screen = lose;
+                screen = Lose;
             }
         }
 
@@ -499,16 +492,16 @@ void Engine::update() {
         for (const unique_ptr<Rect>& o : bottomObst) {
             // End game if user collides with bottom obstacles
             if (o->isOverlapping(*user)) {
-                screen = lose;
+                screen = Lose;
             }
         }
 
         // Collision detection for grass, end game if user collides with grass
         if (grass->isOverlapping(*user)) {
-            screen = lose;
+            screen = Lose;
         }
     }
-    else if (screen == lose) {
+    else if (screen == Lose) {
         // Check for high score
         if (scoreCount > bestScore) {
             bestScore = scoreCount;
@@ -520,7 +513,7 @@ void Engine::update() {
             user->setPosY(grass->getTop() + (user->getSizeY() / 2));
             // User has fallen to grass so verticle speed is set to 0
             vertSpeed = 0;
-            screen = end;
+            screen = End;
         }
 
         // If the user has hit a bottom obstacle, it will bounce off of it before falling to grass
@@ -547,7 +540,7 @@ void Engine::render() {
 
     // Render differently depending on game state
     switch (screen) {
-        case start: {
+        case Start: {
             // Set shader to draw shapes
             shapeShader.use();
 
@@ -587,7 +580,7 @@ void Engine::render() {
 
             break;
         }
-        case play: {
+        case Play: {
             shapeShader.use();
 
             // Draw mountains
@@ -625,7 +618,7 @@ void Engine::render() {
 
             break;
         }
-        case lose: {
+        case Lose: {
             shapeShader.use();
 
             // Draw mountains
@@ -663,7 +656,7 @@ void Engine::render() {
 
             break;
         }
-        case end: {
+        case End: {
             shapeShader.use();
 
             // Draw mountains
@@ -724,7 +717,7 @@ void Engine::render() {
 
             break;
         }
-        case leaderboard: {
+        case Leaderboard: {
             shapeShader.use();
 
             // Draw mountains
