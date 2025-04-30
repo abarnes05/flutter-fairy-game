@@ -77,11 +77,6 @@ private:
     float jumpSpeed = 350.0f; // verticle speed when jumping
     float fallingConstant = -1500.0f; // gravity (pulls user down)
 
-    // Variables to hold the player name received from user input, and that player's score
-    string playerName;
-    int playerScore;
-    vector<pair<string, int>> leaderboardData;
-
 public:
     // Game state screens
     enum State {Start, Play, Lose, End, Leaderboard};
