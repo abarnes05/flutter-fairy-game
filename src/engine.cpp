@@ -259,7 +259,7 @@ void Engine::processInput() {
         // Always center this window when appearing
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(600, 145), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(600, 200), ImGuiCond_Appearing);
 
         // GuiComponent playerNameInputBox(600, 145);
         // if (!playerNameInputBox.createPopUp()) {
@@ -315,13 +315,24 @@ void Engine::processInput() {
 
             ImGui::BeginGroup();
             if (ImGui::Button("Submit", ImVec2(120, 0))) {
-                if (strlen(buf4) > 0) {
+                if (strlen(buf4) > 0 && scoreCount > lastSubmittedScore) {
+                    lastSubmittedScore = scoreCount;
                     playerName = buf4;
                     postDataToServer(playerName, scoreCount);
                     getDataFromServer();
                     shouldLeaderboardWindowOpen = true;
                     ImGui::CloseCurrentPopup();
                 }
+                else {
+                    ImGui::SetNextWindowSize(ImVec2(250, 150), ImGuiCond_Appearing);
+                    ImGui::OpenPopup("Try again");
+                }
+            }
+            ImGui::SameLine();
+            if (ImGui::BeginPopup("Try again"))
+            {
+                ImGui::TextWrapped("Must enter a score that is greater than 0 or your previous submitted score.");
+                ImGui::EndPopup();
             }
 
             ImGui::SetItemDefaultFocus();
@@ -333,8 +344,7 @@ void Engine::processInput() {
             ImGui::EndGroup();
             ImGui::EndPopup();
         }
-        // TODO: make it so score has to be at least 1
-        // TODO: resize columns and rows in table, add button to go back to end screen
+
         // Create Leaderboard Window
         if (shouldLeaderboardWindowOpen) {
             // Always center this window when appearing
