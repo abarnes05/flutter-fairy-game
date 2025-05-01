@@ -7,7 +7,7 @@
 
 #include "glm/glm.hpp"
 #include <vector>
-#include "../shader/shader.h"
+#include "shader/shader.h"
 
 using std::vector, glm::vec2, glm::vec3, glm::vec4, glm::mat4, glm::translate, glm::scale;
 
@@ -43,7 +43,7 @@ class GameObject {
         GameObject(Shader& shader, vec2 pos, glm::vec2 size, color color);
 
         /// @brief Copy constructor for Shape
-        GameObject(Shape const& other);
+        GameObject(GameObject const& other);
 
         /// @brief Destroy the Shape object
         virtual ~GameObject() = default;

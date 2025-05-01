@@ -4,10 +4,10 @@
 
 #include "GameObject.h"
 
-GameObject::Shape(Shader &shader, glm::vec2 pos, glm::vec2 size, color c) :
+GameObject::GameObject(Shader &shader, glm::vec2 pos, glm::vec2 size, color c) :
     shader(shader), pos(pos), size(size), fill(c) {}
 
-GameObject::Shape(Shape const& other) :
+GameObject::GameObject(GameObject const& other) :
     shader(other.shader), pos(other.pos), size(other.size), fill(other.fill) {}
 
 // Initialize VAO
@@ -24,7 +24,7 @@ void GameObject::initVBO() {
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
     glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
 
-    // Set the vertex attribute pointers (2 floats per vertex (x, y))
+    // Set the vertex attribute pointers (4 floats per vertex (x, y, z, w))
     glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0); // Enable the vertex attribute at location 0
     glBindBuffer(GL_ARRAY_BUFFER, 0); // Unbind VBO
