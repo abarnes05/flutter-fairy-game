@@ -46,6 +46,7 @@ void Shape::setUniforms() const {
     // The size of the shape is scaled by the model matrix to make the shape larger or smaller.
     model = scale(model, vec3(size, 1.0f));
 
+    // TODO: Change to spriteColor instead of shapeColor
     // Set the model matrix and color uniform variables in the shader
     this->shader.setMatrix4("model", model);
     this->shader.setVector4f("shapeColor", fill.vec);

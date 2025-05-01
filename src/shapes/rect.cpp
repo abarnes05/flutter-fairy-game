@@ -26,6 +26,7 @@ void Rect::draw() const {
     glBindVertexArray(0);
 }
 
+// TODO: Add texCoords vertices for texture compatibility
 void Rect::initVectors() {
     this->vertices.insert(vertices.end(), {
         -0.5f, 0.5f,   // Top left
