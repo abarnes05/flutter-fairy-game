@@ -77,6 +77,9 @@ void Engine::initShaders() {
     textShader = shaderManager->loadShader("../res/shaders/text.vert", "../res/shaders/text.frag", nullptr, "text");
     fontRenderer = make_unique<FontRenderer>(shaderManager->getShader("text"), "../res/fonts/MxPlus_IBM_BIOS.ttf", 24);
 
+    spriteShader = shaderManager->loadShader("../res/shaders/sprite.vert", "../res/shaders/sprite.frag", nullptr, "sprite");
+
+
     // Set uniforms that never change
     textShader.setVector2f("vertex", vec4(100, 100, .5, .5));
     shapeShader.use();

@@ -53,6 +53,7 @@ private:
     // Shaders
     Shader shapeShader;
     Shader textShader;
+    Shader spriteShader;
 
     // Shapes
     unique_ptr<Rect> user;
