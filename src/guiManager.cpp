@@ -79,14 +79,14 @@ void GUIManager::setupCustomStyle() {
     // colors[ImGuiCol_PopupBg]             = ImVec4(0.12f, 0.12f, 0.15f, 1.0f);
 }
 
-void imguiNewFrame() {
+void GUIManager::imguiNewFrame() {
     // Start the Dear ImGui frame
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 }
 
-bool GUIManager::createPopup(Engine& engine) {
+void GUIManager::createPopup(Engine& engine) {
     // Always center this window when appearing
     ImVec2 center = ImGui::GetMainViewport()->GetCenter();
     ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
@@ -132,10 +132,10 @@ bool GUIManager::createPopup(Engine& engine) {
         ImGui::BeginGroup();
         if (ImGui::Button("Submit", ImVec2(120, 0))) {
             // If user clicked "Submit" button and their score is valid, submit their score and store entries from the database leaderboard table in a vector
-            if (strlen(buf4) > 0 && Engine::scoreCount > Engine::lastSubmittedScore) {
-                Engine::lastSubmittedScore = Engine::scoreCount;
+            if (strlen(buf4) > 0 && engine.scoreCount > engine.lastSubmittedScore) {
+                engine.lastSubmittedScore = engine.scoreCount;
                 playerName = buf4;
-                postDataToServer(playerName, Engine::scoreCount);
+                postDataToServer(playerName, engine.scoreCount);
                 getDataFromServer();
                 shouldLeaderboardOpen = true;
                 ImGui::CloseCurrentPopup();
@@ -167,7 +167,7 @@ bool GUIManager::createPopup(Engine& engine) {
     }
 }
 
-bool GUIManager::createTable(Engine& engine) {
+void GUIManager::createTable(Engine& engine) {
     // Always center this window when appearing
     ImVec2 center = ImGui::GetMainViewport()->GetCenter();
     ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));

@@ -41,8 +41,8 @@ public:
     void imguiNewFrame();
 
 
-    bool createPopup(Engine& engine);
-    bool createTable(Engine& engine);
+    void createPopup(Engine& engine);
+    void createTable(Engine& engine);
 
     void setShouldPopupOpen(bool val);
     bool getShouldPopupOpen();
