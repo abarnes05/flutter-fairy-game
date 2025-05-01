@@ -138,9 +138,6 @@ void Engine::processInput() {
     glfwPollEvents();
 
     // // Start the Dear ImGui frame
-    // ImGui_ImplOpenGL3_NewFrame();
-    // ImGui_ImplGlfw_NewFrame();
-    // ImGui::NewFrame();
     guiManager->imguiNewFrame();
 
     // Set keys to true if pressed, false if released
@@ -213,148 +210,6 @@ void Engine::processInput() {
         if (guiManager->getShouldLeaderboardOpen()) {
             guiManager->createTable(*this);
         }
-        // // Always center this window when appearing
-        // ImVec2 center = ImGui::GetMainViewport()->GetCenter();
-        // ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        // ImGui::SetNextWindowSize(ImVec2(600, 200), ImGuiCond_Appearing);
-        //
-        // // GuiComponent playerNameInputBox(600, 145);
-        // // if (!playerNameInputBox.createPopUp()) {
-        // //     screen = end;
-        // // }
-        //
-        // // Stop popup from reopening every frame (so buttons can close popup)
-        // if (GuiComponent::getShouldPopupOpen()) {
-        //     ImGui::OpenPopup("Player Name?");
-        //     GuiComponent::setShouldPopupOpen(false);
-        // }
-        //
-        // // Create modal popup (user input box) for the user to enter their name
-        // if (ImGui::BeginPopupModal("Player Name?", NULL, 0))
-        // {
-        //     ImGui::Text("To add your score to the leaderboard, enter your name below :)");
-        //     ImGui::Text("* must enter at least 1 char to submit");
-        //
-        //     struct TextFilters {
-        //         // Modify character input by altering 'data->Eventchar' (ImGuiInputTextFlags_CallbackCharFilter callback)
-        //         static int FilterCasingSwap(ImGuiInputTextCallbackData* data)
-        //         {
-        //             if (data->EventChar >= 'a' && data->EventChar <= 'z') {
-        //                 data->EventChar -= 'a' - 'A'; // Lowercase becomes uppercase
-        //             }
-        //             return 0;
-        //         }
-        //     };
-        //
-        //     // Make input box border black
-        //     ImVec4 borderColor = {0.0f, 0.0f, 0.0f, 1.0f};
-        //     float borderThickness = 1.0f;
-        //     ImGui::PushStyleColor(ImGuiCol_Border, borderColor);
-        //     ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, borderThickness);
-        //
-        //     // Make input box the width of the window minus the padding
-        //     float popupWidth = ImGui::GetWindowSize().x;
-        //     ImGui::PushItemWidth(popupWidth - ImGui::GetStyle().WindowPadding.x * 2);
-        //
-        //     // User input box only accepts 3 characters w/ no blank spaces, changes lowercase to uppercase
-        //     static char buf4[4] = "";
-        //     ImGui::InputText("##source", buf4, IM_ARRAYSIZE(buf4), ImGuiInputTextFlags_CharsUppercase | ImGuiInputTextFlags_CharsNoBlank);
-        //     // Remove temporary style changes from the stack
-        //     ImGui::PopStyleColor(1);
-        //     ImGui::PopStyleVar(1);
-        //     ImGui::PopItemWidth();
-        //
-        //     // Calculate center alignment of a group of two buttons
-        //     ImVec2 buttonSize = ImVec2(120, 0);
-        //     float groupWidth = buttonSize.x * 2 + 50; // Two buttons + spacing
-        //     float centerGroup = (popupWidth - groupWidth) / 2;
-        //     // Move cursor to centered X before drawing the real group
-        //     ImGui::SetCursorPosX(centerGroup);
-        //
-        //     // Create group of two buttons centered under the input box
-        //     ImGui::BeginGroup();
-        //     if (ImGui::Button("Submit", ImVec2(120, 0))) {
-        //         // If user clicked "Submit" button and their score is valid, submit their score and store entries from the database leaderboard table in a vector
-        //         if (strlen(buf4) > 0 && scoreCount > lastSubmittedScore) {
-        //             lastSubmittedScore = scoreCount;
-        //             playerName = buf4;
-        //             postDataToServer(playerName, scoreCount);
-        //             getDataFromServer();
-        //             shouldLeaderboardWindowOpen = true;
-        //             ImGui::CloseCurrentPopup();
-        //         }
-        //         // If their score is invalid, open a popup which explains why they can't submit their score
-        //         else {
-        //             ImGui::SetNextWindowSize(ImVec2(250, 150), ImGuiCond_Appearing);
-        //             ImGui::OpenPopup("Try again");
-        //         }
-        //     }
-        //     ImGui::SameLine();
-        //
-        //     // Create popup explaining why user can't submit their score
-        //     if (ImGui::BeginPopup("Try again"))
-        //     {
-        //         ImGui::TextWrapped("Must enter a score that is greater than 0 or your previous submitted score.");
-        //         ImGui::EndPopup();
-        //     }
-        //     ImGui::SetItemDefaultFocus();
-        //     ImGui::SameLine(0, ImGui::GetStyle().ItemInnerSpacing.x + 50);
-        //
-        //     // If user presses "Cancel" button, close popup and bring them back to the end screen
-        //     if (ImGui::Button("Cancel", ImVec2(120, 0))) {
-        //         ImGui::CloseCurrentPopup();
-        //         screen = end;
-        //     }
-        //     ImGui::EndGroup();
-        //     ImGui::EndPopup();
-        // }
-
-        // // Create Leaderboard Window
-        // if (shouldLeaderboardWindowOpen) {
-        //     // // Always center this window when appearing
-        //     // ImVec2 center = ImGui::GetMainViewport()->GetCenter();
-        //     // ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        //     // ImGui::SetNextWindowSize(ImVec2(600, 405), ImGuiCond_Appearing);
-        //     // // Make font size bigger
-        //     // ImGuiIO& io = ImGui::GetIO(); (void)io;
-        //     // io.FontGlobalScale = 1.7f;
-        //     //
-        //     // // Create table to hold the leaderboard entries
-        //     // ImGui::Begin("Leaderboard", NULL, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse);
-        //     // if (ImGui::BeginTable("Leaderboard", 3, ImGuiTableFlags_Borders))
-        //     // {
-        //     //     // Create column headers
-        //     //     ImGui::TableSetupColumn("Rank");
-        //     //     ImGui::TableSetupColumn("Player");
-        //     //     ImGui::TableSetupColumn("Score");
-        //     //     ImGui::TableHeadersRow();
-        //     //
-        //     //     // Populate 1st column w/ player rank (1-10), 2nd column w/ player names, and 3rd column w/ player scores
-        //     //     int playerRank = 1;
-        //     //     for (const auto& entry : leaderboardData) {
-        //     //         ImGui::TableNextRow();
-        //     //         ImGui::TableSetColumnIndex(0);
-        //     //         ImGui::Text("%d", playerRank++);
-        //     //         ImGui::TableSetColumnIndex(1);
-        //     //         ImGui::Text("%s", entry.first.c_str());
-        //     //         ImGui::TableSetColumnIndex(2);
-        //     //         ImGui::Text("%d", entry.second);
-        //     //     }
-        //     //     ImGui::EndTable();
-        //     // }
-        //     //
-        //     // // Create "Back" button which brings user back to the end screen
-        //     // float centerButton = (ImGui::GetWindowWidth() - 120) / 2;
-        //     // ImGui::SetCursorPosX(centerButton);
-        //     // if (ImGui::Button("Back", ImVec2(120, 0))) {
-        //     //     // Reset variable so user can open the leaderboard again
-        //     //     shouldLeaderboardWindowOpen = false;
-        //     //     screen = end;
-        //     //     // Reset font size just in case user input box pops up again
-        //     //     io.FontGlobalScale = 1.3f;
-        //     // }
-        //     // ImGui::End();
-        // }
     }
     // Save mousePressed and userJumped for next frame
     mousePressedLastFrame = mousePressed;
@@ -740,54 +595,20 @@ void Engine::render() {
             break;
         }
     }
+    // Render ImGui windows
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
     glfwSwapBuffers(window);
 }
 
-void cleanup() {
+void Engine::cleanup() {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
 
     glfwTerminate();
 }
-
-// bool Engine::postDataToServer(const string& playerName, int playerScore) {
-//     // Store data in a JSON object
-//     json dataJSON;
-//     dataJSON["player_name"] = playerName;
-//     dataJSON["score"] = playerScore;
-//
-//     // Convert JSON object to a string
-//     string dataString = dataJSON.dump();
-//     cpr::Response r = cpr::Post(cpr::Url{"https://alexia.tibs.gay/post-score"},
-//                                 cpr::Body{dataString},
-//                                 cpr::Header{{"Content-Type", "application/json"}});
-//     cout << "Response: " << r.text << endl;
-//
-//     return r.status_code == 201;
-// }
-
-// void Engine::getDataFromServer() {
-//     leaderboardData.clear();
-//     cpr::Response r = cpr::Get(cpr::Url{"https://alexia.tibs.gay/leaderboard"});
-//     cout << "Response: " << r.text << endl;
-//     string dataString = r.text;
-//
-//     json dataArray = json::parse(dataString);
-//     cout << dataArray << endl;
-//
-//     int numJObj = dataArray.size();
-//     cout << numJObj << endl;
-//
-//     for (auto& jObj : dataArray) {
-//         string name = jObj["player_name"];
-//         int score = jObj["score"];
-//         leaderboardData.push_back({name, score});
-//     }
-// }
 
 bool Engine::shouldClose() {
     return glfwWindowShouldClose(window);
