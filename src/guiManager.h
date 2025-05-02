@@ -16,7 +16,7 @@ using std::string, std::vector, std::pair,
       cpr::Get, cpr::Post, cpr::Url, cpr::Response;
 using json = nlohmann::json;
 
-#pragma once
+// forward declaration, so GUIManager can access code in Engine class
 class Engine;
 
 class GUIManager {

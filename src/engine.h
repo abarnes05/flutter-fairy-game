@@ -48,6 +48,8 @@ private:
     /// @details Initialized in initShaders()
     unique_ptr<FontRenderer> fontRenderer;
 
+    /// @brief Responsible for handling Dear ImGui code and HTTP requests
+    /// @details Initialized in initWindow()
     unique_ptr<GUIManager> guiManager;
 
     // Shaders
