@@ -94,4 +94,9 @@ float GameObject::getGreen() const   { return fill.green; }
 float GameObject::getBlue() const    { return fill.blue; }
 float GameObject::getOpacity() const { return fill.alpha; }
 
+float GameObject::getLeft() const        { return pos.x - (size.x / 2); }
+float GameObject::getRight() const       { return pos.x + (size.x / 2); }
+float GameObject::getTop() const         { return pos.y + (size.y / 2); }
+float GameObject::getBottom() const      { return pos.y - (size.y / 2); }
+
 void GameObject::update(float deltaTime) {}

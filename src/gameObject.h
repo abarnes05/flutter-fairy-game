@@ -130,6 +130,12 @@ class GameObject {
         void setOpacity(float a);
 
 
+        float getLeft() const;
+        float getRight() const;
+        float getTop() const;
+        float getBottom() const;
+
+
         // --------------------------------------------------------
         // Collision functions
         // --------------------------------------------------------
