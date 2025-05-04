@@ -17,54 +17,68 @@ SpriteRenderer::~SpriteRenderer()
 
 void SpriteRenderer::DrawSprite(Texture2D &texture, glm::vec2 position, glm::vec2 size, float rotate, glm::vec3 color)
 {
-    // prepare transformations
-    this->shader.Use();
-    glm::mat4 model = glm::mat4(1.0f);
-    model = glm::translate(model, glm::vec3(position, 0.0f));  // first translate (transformations are: scale happens first, then rotation, and then final translation happens; reversed order)
+    // Prepare transformations
+    this->shader.use();
 
-    model = glm::translate(model, glm::vec3(0.5f * size.x, 0.5f * size.y, 0.0f)); // move origin of rotation to center of quad
-    model = glm::rotate(model, glm::radians(rotate), glm::vec3(0.0f, 0.0f, 1.0f)); // then rotate
-    model = glm::translate(model, glm::vec3(-0.5f * size.x, -0.5f * size.y, 0.0f)); // move origin back
+    // Define the model matrix for the shape as a 4x4 identity matrix
+    mat4 model = mat4(1.0f);
+    // The model matrix is used to transform the vertices of the shape in relation to the world space.
+    model = translate(model, vec3(position, 1.0f));
+    // The size of the shape is scaled by the model matrix to make the shape larger or smaller.
+    model = scale(model, vec3(size, 1.0f));
 
-    model = glm::scale(model, glm::vec3(size, 1.0f)); // last scale
+    // Set the model matrix and color uniform variables in the shader
+    this->shader.setMatrix4("model", model);
+    this->shader.setVector3f("spriteColor", color);
 
-    this->shader.SetMatrix4("model", model);
-
-    // render textured quad
-    this->shader.SetVector3f("spriteColor", color);
-
+    // Bind texture
     glActiveTexture(GL_TEXTURE0);
-    texture.Bind();
+    texture.bind();
 
+    // Draw
     glBindVertexArray(this->quadVAO);
-    glDrawArrays(GL_TRIANGLES, 0, 6);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT 0);
     glBindVertexArray(0);
 }
 
 void SpriteRenderer::initRenderData()
 {
-    // configure VAO/VBO
-    GLuint VBO;
-    float vertices[] = {
-        // pos      // tex
-        0.0f, 1.0f, 0.0f, 1.0f,
-        1.0f, 0.0f, 1.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f,
+    // Configure VAO/VBO/EBO
+    GLuint VBO, EBO;
 
-        0.0f, 1.0f, 0.0f, 1.0f,
-        1.0f, 1.0f, 1.0f, 1.0f,
-        1.0f, 0.0f, 1.0f, 0.0f
+    // Init vectors
+    float vertices[] = {
+        // pos (x, y)  // tex (z, w)
+        -0.5f,  0.5f,  0.0f,  1.0f,   // Top left
+         0.5f,  0.5f,  1.0f,  1.0f,   // Top right
+        -0.5f, -0.5f,  0.0f,  0.0f,   // Bottom left
+         0.5f, -0.5f,  1.0f,  0.0f    // Bottom right
     };
 
-    glGenVertexArrays(1, &this->quadVAO);
-    glGenBuffers(1, &VBO);
+    unsigned int indices[] = {
+        0, 1, 2, // First triangle
+        1, 2, 3  // Second triangle
+    };
 
+    // Init VAO
+    glGenVertexArrays(1, &this->quadVAO); // Generate VAO
+    glBindVertexArray(this->quadVAO); // Bind VAO
+
+    // Init VBO
+    glGenBuffers(1, &VBO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 
-    glBindVertexArray(this->quadVAO);
-    glEnableVertexAttribArray(0);
+    // Init EBO
+    glGenBuffers(1, &EBO);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+    // Don't unbind EBO because it's bound to VAO
+
+    // Set the vertex attribute pointers (4 floats per vertex (x, y, z, w))
     glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
-    glBindVertexArray(0);
+    glEnableVertexAttribArray(0); // Enable the vertex attribute at location 0
+
+    glBindBuffer(GL_ARRAY_BUFFER, 0); // Unbind VBO
+    glBindVertexArray(0); // Unbind VAO
 }
