@@ -2,7 +2,7 @@
 #define GRAPHICS_RESOURCEMANAGER_H
 
 #include "shader.h"
-#include "texture2D.h"
+#include "texture.h"
 
 #include <map>
 #include <iostream>

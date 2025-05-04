@@ -5,9 +5,9 @@
 #ifndef SPRITERENDERER_H
 #define SPRITERENDERER_H
 
-#include "../shader/resourceManager.h"
-#include "../shader/shader.h"
-#include "font.h"
+#include "resourceManager.h"
+#include "shader.h"
+#include "texture.h"
 
 /**
  * @brief A font renderer

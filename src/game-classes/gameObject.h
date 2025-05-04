@@ -7,7 +7,7 @@
 
 #include "glm/glm.hpp"
 #include <vector>
-#include "shader/shader.h"
+#include "../resources/shader.h"
 
 using std::vector, glm::vec2, glm::vec3, glm::vec4, glm::mat4, glm::translate, glm::scale;
 
