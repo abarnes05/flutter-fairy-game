@@ -15,11 +15,22 @@ Shader &ResourceManager::getShader(std::string name) {
     return shaders[name];
 }
 
+Texture2D ResourceManager::loadTexture(const char *file, bool alpha, string name) {
+    return textures[name] = loadTextureFromFile(file, alpha);
+}
+
+Texture2D ResourceManager::getTexture(std::string name) {
+    return textures[name];
+}
+
 void ResourceManager::clear() {
     // delete all shaders: "iter" here is const std::pair<std::string, Shader>&, so we need to use
     // "iter.second" to get the Shader, and delete the program by ID
     for (const auto &iter: shaders)
         glDeleteProgram(iter.second.ID);
+
+    for (const auto &iter: textures)
+        glDeleteTextures(1, &iter.second.ID);
 }
 
 Shader ResourceManager::loadShaderFromFile(const char *vShaderFile, const char *fShaderFile, const char *gShaderFile) {
@@ -60,4 +71,32 @@ Shader ResourceManager::loadShaderFromFile(const char *vShaderFile, const char *
     Shader shader;
     shader.compile(vShaderCode, fShaderCode, gShaderFile != nullptr ? gShaderCode : nullptr);
     return shader;
+}
+
+Texture2D ResourceManager::loadTextureFromFile(const char *file, bool alpha) {
+    // create texture object
+    Texture2D texture;
+    if (alpha)
+    {
+        texture.Internal_Format = GL_RGBA;
+        texture.Image_Format = GL_RGBA;
+    }
+    // load image
+    int width, height, nrChannels;
+    stbi_set_flip_vertically_on_load(true);
+    unsigned char* data = stbi_load(file, &width, &height, &nrChannels, 0);
+
+    // now generate texture
+    if (data)
+
+        texture.Generate(width, height, data);
+    }
+    else
+    {
+        std::cout << "Failed to load texture" << std::endl;
+    }
+
+    // and finally free image data
+    stbi_image_free(data);
+    return texture;
 }
