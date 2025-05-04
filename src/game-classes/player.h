@@ -6,7 +6,7 @@
 #define PLAYER_H
 
 #include "gameObject.h"
-#include "shader/shader.h"
+#include "../resources/shader.h"
 #include <iostream>
 using glm::vec2, glm::vec3;
 

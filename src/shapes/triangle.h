@@ -2,7 +2,7 @@
 #define GRAPHICS_TRIANGLE_H
 
 #include "shape.h"
-#include "../shader/shader.h"
+#include "../resources/shader.h"
 #include <iostream>
 using glm::vec2, glm::vec3;
 

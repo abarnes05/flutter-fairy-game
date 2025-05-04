@@ -2,7 +2,7 @@
 // Created by Alexia Barnes on 5/1/25.
 //
 
-#include "GameObject.h"
+#include "gameObject.h"
 
 GameObject::GameObject(Shader &shader, glm::vec2 pos, glm::vec2 size, color c) :
     shader(shader), pos(pos), size(size), fill(c) {}

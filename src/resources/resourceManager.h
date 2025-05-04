@@ -1,18 +1,19 @@
-#ifndef GRAPHICS_SHADERMANAGER_H
-#define GRAPHICS_SHADERMANAGER_H
+#ifndef GRAPHICS_RESOURCEMANAGER_H
+#define GRAPHICS_RESOURCEMANAGER_H
 
 #include "shader.h"
+#include "texture2D.h"
 
 #include <map>
 #include <iostream>
 
-class ShaderManager {
+class ResourceManager {
 public:
     /// @brief Default constructor
-    ShaderManager() = default;
+    ResourceManager() = default;
     /// @brief Default destructor
     /// @details Clears the shaders map
-    ~ShaderManager();
+    ~ResourceManager();
 
 
     /// @brief Calls loadShaderFromFile() and stores the shader in the shaders map
@@ -43,4 +44,4 @@ private:
      /// @return The shader that was loaded
     Shader loadShaderFromFile(const char *vShaderFile, const char *fShaderFile, const char *gShaderFile=nullptr);};
 
-#endif //GRAPHICS_SHADERMANAGER_H
+#endif //GRAPHICS_RESOURCEMANAGER_H

@@ -4,7 +4,7 @@
 #include "circle.h"
 #include "rect.h"
 #include "shape.h"
-#include "../shader/shader.h"
+#include "../resources/shader.h"
 #include <memory>
 using std::make_unique, std::unique_ptr;
 

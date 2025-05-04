@@ -9,13 +9,13 @@
 #include <GLFW/glfw3.h>
 #include <imgui.h>
 
-#include "shader/shaderManager.h"
+#include "resources/resourceManager.h"
 #include "font/fontRenderer.h"
 #include "shapes/Cloud.h"
 #include "shapes/rect.h"
 #include "shapes/shape.h"
 #include "shapes/triangle.h"
-#include "guiManager.h"
+#include "game-classes/guiManager.h"
 
 using std::vector, std::pair, std::unique_ptr, std::make_unique,
       glm::ortho, glm::mat4, glm::vec3, glm::vec;

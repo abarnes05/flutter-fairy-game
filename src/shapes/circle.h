@@ -2,7 +2,7 @@
 #define GRAPHICS_CIRCLE_H
 
 #include "shape.h"
-#include "../shader/shader.h"
+#include "../resources/shader.h"
 using std::vector, glm::vec2, glm::vec3, glm::normalize, glm::dot;
 
 

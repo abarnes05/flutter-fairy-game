@@ -1,28 +1,28 @@
-#include "shaderManager.h"
+#include "resourceManager.h"
+
 #include <fstream>
 #include <sstream>
 
-
-ShaderManager::~ShaderManager() {
+ResourceManager::~ResourceManager() {
     clear();
 }
 
-Shader ShaderManager::loadShader(const char *vShaderFile, const char *fShaderFile, const char *gShaderFile, std::string name) {
+Shader ResourceManager::loadShader(const char *vShaderFile, const char *fShaderFile, const char *gShaderFile, std::string name) {
     return shaders[name] = loadShaderFromFile(vShaderFile, fShaderFile, gShaderFile);
 }
 
-Shader &ShaderManager::getShader(std::string name) {
+Shader &ResourceManager::getShader(std::string name) {
     return shaders[name];
 }
 
-void ShaderManager::clear() {
+void ResourceManager::clear() {
     // delete all shaders: "iter" here is const std::pair<std::string, Shader>&, so we need to use
     // "iter.second" to get the Shader, and delete the program by ID
     for (const auto &iter: shaders)
         glDeleteProgram(iter.second.ID);
 }
 
-Shader ShaderManager::loadShaderFromFile(const char *vShaderFile, const char *fShaderFile, const char *gShaderFile) {
+Shader ResourceManager::loadShaderFromFile(const char *vShaderFile, const char *fShaderFile, const char *gShaderFile) {
     // 1. retrieve the vertex/fragment source code from filePath
     std::string vertexCode;
     std::string fragmentCode;

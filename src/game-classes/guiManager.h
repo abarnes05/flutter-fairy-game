@@ -7,13 +7,12 @@
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 #include <imgui_stdlib.h>
-#include <utility>
-#include <string>
 #include <nlohmann/json.hpp>
 #include <cpr/cpr.h>
+#include <utility>
+#include <string>
 
-using std::string, std::vector, std::pair,
-      cpr::Get, cpr::Post, cpr::Url, cpr::Response;
+using std::string, std::vector, std::pair;
 using json = nlohmann::json;
 
 // forward declaration, so GUIManager can access code in Engine class
