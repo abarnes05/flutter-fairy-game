@@ -3,6 +3,9 @@
 #include <fstream>
 #include <sstream>
 
+#define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+
 ResourceManager::~ResourceManager() {
     clear();
 }
@@ -87,15 +90,11 @@ Texture2D ResourceManager::loadTextureFromFile(const char *file, bool alpha) {
     unsigned char* data = stbi_load(file, &width, &height, &nrChannels, 0);
 
     // now generate texture
-    if (data)
-
-        texture.Generate(width, height, data);
-    }
-    else
-    {
+    if (data) {
+        texture.generate(width, height, data);
+    } else {
         std::cout << "Failed to load texture" << std::endl;
     }
-
     // and finally free image data
     stbi_image_free(data);
     return texture;
