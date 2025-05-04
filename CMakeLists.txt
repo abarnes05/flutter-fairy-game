@@ -44,9 +44,9 @@ FetchContent_MakeAvailable(glm)
 
 # Fetch Freetype
 FetchContent_Declare(
-        freetype
-        URL https://download.savannah.gnu.org/releases/freetype/freetype-${FREETYPE_VERSION}.tar.xz
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    freetype
+    URL https://download.savannah.gnu.org/releases/freetype/freetype-${FREETYPE_VERSION}.tar.xz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(freetype)
 
@@ -61,20 +61,30 @@ set(CPR_ENABLE_SSL ON)
 
 # Fetch cpr - C++ Requests
 FetchContent_Declare(
-        cpr
-        GIT_REPOSITORY https://github.com/libcpr/cpr.git
-        GIT_TAG 1.11.2
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    cpr
+    GIT_REPOSITORY https://github.com/libcpr/cpr.git
+    GIT_TAG 1.11.2
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(cpr)
 
 # Fetch nlohmann JSON
 FetchContent_Declare(
-        json
-        URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    json
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(json)
+
+# Fetch stb_image (single file image loader)
+FetchContent_Declare(
+    stb
+    URL https://raw.githubusercontent.com/nothings/stb/master/stb_image.h
+    DOWNLOAD_NO_EXTRACT TRUE
+)
+FetchContent_MakeAvailable(stb)
+add_library(stb_image INTERFACE)
+target_include_directories(stb_image INTERFACE ${stb_SOURCE_DIR})
 
 # Fetch GLAD
 FetchContent_Declare(
@@ -146,4 +156,4 @@ add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} ${PROJECT_HEADERS}
 
 target_include_directories(${PROJECT_NAME} PRIVATE imgui imgui/backends imgui/misc/cpp)
 # Include libraries
-target_link_libraries(${PROJECT_NAME} PRIVATE glfw glm freetype cpr::cpr nlohmann_json::nlohmann_json)
+target_link_libraries(${PROJECT_NAME} PRIVATE glfw glm freetype cpr nlohmann_json stb_image)
