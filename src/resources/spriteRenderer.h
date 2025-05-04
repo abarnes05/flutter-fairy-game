@@ -9,6 +9,8 @@
 #include "shader.h"
 #include "texture.h"
 
+using glm::vec2, glm::vec3, glm::vec4, glm::mat4, glm::translate, glm::scale;
+
 /**
  * @brief A font renderer
  * @details This class is used to render text using a font
@@ -48,7 +50,7 @@ private:
     /**
      * @brief The VAO associated with the sprite renderer
      */
-    GLuint quadVAO
+    GLuint quadVAO;
 
     /**
      * @brief Initializes and configures the quad's buffer and vertex attributes
