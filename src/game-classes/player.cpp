@@ -30,13 +30,13 @@ void Player::draw() const {
     glBindVertexArray(0);
 }
 
-// TODO: Add texCoords vertices for texture compatibility
 void Player::initVectors() {
     this->vertices.insert(vertices.end(), {
-        -0.5f, 0.5f,   // Top left
-        0.5f, 0.5f,   // Top right
-        -0.5f, -0.5f,  // Bottom left
-        0.5f, -0.5f   // Bottom right
+        // pos (x, y)  // tex (z, w)
+        -0.5f,  0.5f,  0.0f,  1.0f,   // Top left
+         0.5f,  0.5f,  1.0f,  1.0f,   // Top right
+        -0.5f, -0.5f,  0.0f,  0.0f,   // Bottom left
+         0.5f, -0.5f,  1.0f,  0.0f    // Bottom right
     });
 
     this->indices.insert(indices.end(), {
