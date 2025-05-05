@@ -5,19 +5,9 @@
 #include "player.h"
 
 Player::Player(Shader & shader, vec2 pos, vec2 size, struct color color)
-    : GameObject(shader, pos, size, color) {
-    initVectors();
-    initVAO();
-    initVBO();
-    initEBO();
-}
+    : GameObject(shader, pos, size, color) {}
 
-Player::Player(Player const& other) : GameObject(other) {
-    initVectors();
-    initVAO();
-    initVBO();
-    initEBO();
-}
+Player::Player(Player const& other) : GameObject(other) {}
 
 Player::~Player() {}
 
@@ -45,7 +35,7 @@ bool Player::reactToCollision(const GameObject &other) {
     }
     // The user will continue falling after hitting an obstacle
     moveY(velocity);
-    vertSpeed += grav
+    vertSpeed += gravity
     return false;
 }
 

@@ -48,23 +48,6 @@ class GameObject {
         virtual ~GameObject() = default;
 
         // --------------------------------------------------------
-        // Initialization functions
-        // --------------------------------------------------------
-
-        /// @brief Initializes the VAO.
-        /// @details This function is called in the derived classes' constructor.
-        unsigned int initVAO();
-
-        /// @brief Initializes the VBO.
-        /// @details This function is called in the derived classes' constructor.
-        void initVBO();
-
-        /// @brief Initializes the EBO.
-        /// @details This function is called in the derived classes' constructor.
-        /// @details If function has no indices, pass nullptr for indices and 0 for indexCount.
-        void initEBO();
-
-        // --------------------------------------------------------
         // Getters
         // --------------------------------------------------------
         // Position/Movement Functions
@@ -138,7 +121,7 @@ class GameObject {
 protected:
         /// @brief Shader used to draw all abstract game objects.
         /// @note This will need to be a pointer for custom shaders.
-        Shader& shader;
+        Shader &shader;
 
         /// @brief The position of the game object
         vec2 pos;
@@ -148,17 +131,6 @@ protected:
 
         /// @brief The VAO of the game object
         color fill;
-
-        /// @brief The Vertex Array Object, Vertex Buffer Object, and Element Buffer Object of the shape.
-        unsigned int VAO, VBO, EBO;
-
-        /// @brief The vertices of the shape
-        vector<float> vertices;
-
-        /// @brief The indices of the shape
-        vector<unsigned int> indices;
-
-        virtual void initVectors() = 0;
 };
 
 #endif //GAMEOBJECT_H

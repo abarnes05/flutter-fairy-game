@@ -15,8 +15,7 @@ class Player;
 
 class Obstacle : public GameObject {
 private:
-    /// @brief Initializes the vertices and indices of the square
-    void initVectors() override;
+
 public:
     bool wasPassed = false;
 
@@ -30,11 +29,9 @@ public:
 
     Obstacle(Obstacle const& other);
 
-    /// @brief Destroy the Square object and delete it's VAO and VBO
+    /// @brief Destroy the Square object
     ~Obstacle();
 
-    /// @brief Binds the VAO and calls the virtual draw function
-    void draw() const override;
 };
 
 #endif //OBSTACLE_H
