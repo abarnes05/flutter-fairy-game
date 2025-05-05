@@ -8,29 +8,10 @@
 #include "glm/glm.hpp"
 #include <vector>
 #include "../resources/shader.h"
+#include "../resources/texture.h"
+#include "../resources/spriteRenderer.h"
 
 using std::vector, glm::vec2, glm::vec3, glm::vec4, glm::mat4, glm::translate, glm::scale;
-
-// Union allows students to access the color as a vec4 with color.vec or as a float with color.red, etc.
-struct color {
-    union {
-        glm::vec4 vec;
-        struct {
-            float red, green, blue, alpha;
-        };
-    };
-
-    /* Constructors */
-    color() : vec(0.0f, 0.0f, 0.0f, 1.0f) {}
-    color(float r, float g, float b) : vec(r, g, b, 1.0f) {}
-    color(float r, float g, float b, float a) : vec(r, g, b, a) {}
-
-    /* Overloaded Operator */
-    friend std::ostream& operator<<(std::ostream& outs, const color& c) {
-        outs << "Red: " << c.red << ", Green: " << c.green << ", Blue: " << c.blue << ", Alpha: " << c.alpha;
-        return outs;
-    }
-};
 
 class GameObject {
     public:
@@ -38,14 +19,22 @@ class GameObject {
         /// @param shader The shader to use for rendering
         /// @param pos The position of the game object
         /// @param size The size of the game object
-        /// @param color The color of the game object
-        GameObject(Shader& shader, vec2 pos, glm::vec2 size, color color);
+        /// @param color The color of the game object (optional defaults to white)
+        GameObject(Texture2D& texture, Shader& shader, vec2 pos, vec2 size, vec3 color = vec3(1.0f));
 
         /// @brief Copy constructor for GameObject
         GameObject(GameObject const& other);
 
         /// @brief Destroy the GameObject object
         virtual ~GameObject() = default;
+
+        void draw(SpriteRenderer& spriteRenderer);
+
+        // --------------------------------------------------------
+        // Collision functions
+        // --------------------------------------------------------
+        bool checkCollision(const GameObject& other) const;
+        bool isOverlappingPoint(const vec2& point) const;
 
         // --------------------------------------------------------
         // Getters
@@ -58,14 +47,6 @@ class GameObject {
         float getRight() const;
         float getTop() const;
         float getBottom() const;
-
-        // Color Functions
-        vec4 getColor4() const;
-        vec3 getColor3() const;
-        float getRed() const;
-        float getGreen() const;
-        float getBlue() const;
-        float getOpacity() const;
 
         // Size Functions
         vec2 getSize() const;
@@ -101,24 +82,9 @@ class GameObject {
         // Change Functions
         void update(float deltaTime);
 
-        // Color
-        void setColor(color color);
-        void setColor(vec4 color);
-        void setColor(vec3 color);
-        void setRed(float r);
-        void setGreen(float g);
-        void setBlue(float b);
-        void setOpacity(float a);
-
-
-        // --------------------------------------------------------
-        // Collision functions
-        // --------------------------------------------------------
-        bool checkCollision(const GameObject& other) const;
-
-        bool isOverlappingPoint(const vec2& point) const;
-
 protected:
+        Texture2D& texture;
+
         /// @brief Shader used to draw all abstract game objects.
         /// @note This will need to be a pointer for custom shaders.
         Shader& shader;
@@ -129,8 +95,8 @@ protected:
         /// @brief The size of the shape
         vec2 size;
 
-        /// @brief The VAO of the game object
-        color fill;
+        /// @brief The spriteColor of the game object
+        vec3 color;
 };
 
 #endif //GAMEOBJECT_H
