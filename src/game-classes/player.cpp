@@ -19,9 +19,8 @@ Player::Player(Player const& other) : GameObject(other) {
     initEBO();
 }
 
-Player::~Player() {
-    glDeleteVertexArrays(1, &VAO);
-    glDeleteBuffers(1, &VBO);
+Player::~Player() {}
+
 void Player::update(float deltaTime) {
     // Calculate velocity and gravity (framerate dependent)
     velocity = vertSpeed * deltaTime;
