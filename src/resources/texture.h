@@ -2,8 +2,8 @@
 // Created by Alexia Barnes on 5/3/25.
 //
 
-#ifndef TEXTURE2D_H
-#define TEXTURE2D_H
+#ifndef TEXTURE_H
+#define TEXTURE_H
 
 #include <glad/glad.h>
 
@@ -32,4 +32,4 @@ public:
     void bind() const;
 };
 
-#endif //TEXTURE2D_H
+#endif //TEXTURE_H

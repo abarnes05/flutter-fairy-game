@@ -68,7 +68,7 @@ unsigned int Engine::initWindow(bool debug) {
 
 void Engine::initShaders() {
     // Load shader manager
-    shaderManager = make_unique<ShaderManager>();
+    shaderManager = make_unique<ResourceManager>();
 
     // Load shader into shader manager and retrieve it
     shapeShader = this->shaderManager->loadShader("../res/shaders/shape.vert", "../res/shaders/shape.frag",  nullptr, "shape");

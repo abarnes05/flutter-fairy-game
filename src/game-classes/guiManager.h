@@ -15,7 +15,7 @@
 using std::string, std::vector, std::pair;
 using json = nlohmann::json;
 
-// forward declaration, so GUIManager can access code in Engine class
+// forward declaration, so GUIManager can access code in Engine class without creating a circular dependency
 class Engine;
 
 class GUIManager {
@@ -40,15 +40,15 @@ public:
     void imguiNewFrame();
 
 
-    void createPopup(Engine& engine);
-    void createTable(Engine& engine);
+    void createPopup(Engine &engine);
+    void createTable(Engine &engine);
 
     void setShouldPopupOpen(bool val);
     bool getShouldPopupOpen();
     void setShouldLeaderboardOpen(bool val);
     bool getShouldLeaderboardOpen();
 
-    bool postDataToServer(const string& playerName, int playerScore);
+    bool postDataToServer(const string &playerName, int playerScore);
     void getDataFromServer();
 };
 

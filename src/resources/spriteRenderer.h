@@ -23,7 +23,7 @@ public:
      *
      * @param shader The shader to use
      */
-    SpriteRenderer(Shader& shader);
+    SpriteRenderer(Shader &shader);
 
     /**
      * @brief Destroy the Sprite Renderer object
@@ -39,7 +39,7 @@ public:
      * @param size The size of the sprite
      * @param color The color of the sprite
      */
-    void renderSprite(Texture2D texture, glm::vec2 position, glm::vec2 size = glm::vec2(10.0f, 10.0f), glm::vec3 color = glm::vec3(1.0f));
+    void renderSprite(Texture2D &texture, glm::vec2 position, glm::vec2 size, glm::vec3 color = glm::vec3(1.0f));
 
 private:
     /**

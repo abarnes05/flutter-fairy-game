@@ -14,15 +14,15 @@ Shader ResourceManager::loadShader(const char *vShaderFile, const char *fShaderF
     return shaders[name] = loadShaderFromFile(vShaderFile, fShaderFile, gShaderFile);
 }
 
-Shader &ResourceManager::getShader(std::string name) {
+Shader& ResourceManager::getShader(std::string name) {
     return shaders[name];
 }
 
-Texture2D ResourceManager::loadTexture(const char *file, bool alpha, string name) {
+Texture2D ResourceManager::loadTexture(const char *file, bool alpha, std::string name) {
     return textures[name] = loadTextureFromFile(file, alpha);
 }
 
-Texture2D ResourceManager::getTexture(std::string name) {
+Texture2D& ResourceManager::getTexture(std::string name) {
     return textures[name];
 }
 

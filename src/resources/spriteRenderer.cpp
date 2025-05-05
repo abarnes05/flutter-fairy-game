@@ -4,19 +4,16 @@
 
 #include "spriteRenderer.h"
 
-SpriteRenderer::SpriteRenderer(Shader &shader)
-{
+SpriteRenderer::SpriteRenderer(Shader &shader) {
     this->shader = shader;
     this->initRenderData();
 }
 
-SpriteRenderer::~SpriteRenderer()
-{
+SpriteRenderer::~SpriteRenderer() {
     glDeleteVertexArrays(1, &this->quadVAO);
 }
 
-void SpriteRenderer::DrawSprite(Texture2D &texture, glm::vec2 position, glm::vec2 size, float rotate, glm::vec3 color)
-{
+void SpriteRenderer::renderSprite(Texture2D &texture, glm::vec2 position, glm::vec2 size, glm::vec3 color) {
     // Prepare transformations
     this->shader.use();
 
@@ -37,12 +34,11 @@ void SpriteRenderer::DrawSprite(Texture2D &texture, glm::vec2 position, glm::vec
 
     // Draw
     glBindVertexArray(this->quadVAO);
-    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT 0);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 }
 
-void SpriteRenderer::initRenderData()
-{
+void SpriteRenderer::initRenderData() {
     // Configure VAO/VBO/EBO
     GLuint VBO, EBO;
 

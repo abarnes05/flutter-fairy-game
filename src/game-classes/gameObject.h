@@ -32,20 +32,19 @@ struct color {
     }
 };
 
-
 class GameObject {
     public:
-        /// @brief Construct a new Shape object
+        /// @brief Construct a new GameObject object
         /// @param shader The shader to use for rendering
-        /// @param pos The position of the shape
-        /// @param size The size of the shape
-        /// @param color The color of the shape
+        /// @param pos The position of the game object
+        /// @param size The size of the game object
+        /// @param color The color of the game object
         GameObject(Shader& shader, vec2 pos, glm::vec2 size, color color);
 
-        /// @brief Copy constructor for Shape
+        /// @brief Copy constructor for GameObject
         GameObject(GameObject const& other);
 
-        /// @brief Destroy the Shape object
+        /// @brief Destroy the GameObject object
         virtual ~GameObject() = default;
 
         // --------------------------------------------------------
@@ -72,10 +71,10 @@ class GameObject {
         float getPosX() const;
         float getPosY() const;
         vec2 getPos() const;
-        virtual float getLeft() const = 0;
-        virtual float getRight() const = 0;
-        virtual float getTop() const = 0;
-        virtual float getBottom() const = 0;
+        float getLeft() const;
+        float getRight() const;
+        float getTop() const;
+        float getBottom() const;
 
         // Color Functions
         vec4 getColor4() const;
@@ -101,7 +100,6 @@ class GameObject {
         // --------------------------------------------------------
         // Setters
         // --------------------------------------------------------
-
         // Position
         void setPos(vec2 pos);
         void setPosX(float x);
@@ -130,12 +128,6 @@ class GameObject {
         void setOpacity(float a);
 
 
-        float getLeft() const;
-        float getRight() const;
-        float getTop() const;
-        float getBottom() const;
-
-
         // --------------------------------------------------------
         // Collision functions
         // --------------------------------------------------------
@@ -153,17 +145,17 @@ class GameObject {
         virtual void draw() const = 0;
 
 protected:
-        /// @brief Shader used to draw all abstract shapes.
+        /// @brief Shader used to draw all abstract game objects.
         /// @note This will need to be a pointer for custom shaders.
         Shader& shader;
 
-        /// @brief The position of the shape
+        /// @brief The position of the game object
         vec2 pos;
 
-        //
+        /// @brief The size of the shape
         vec2 size;
 
-        /// @brief The VAO of the shape
+        /// @brief The VAO of the game object
         color fill;
 
         /// @brief The Vertex Array Object, Vertex Buffer Object, and Element Buffer Object of the shape.

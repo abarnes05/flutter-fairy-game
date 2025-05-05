@@ -42,7 +42,7 @@ private:
 
     /// @brief Responsible for loading and storing all the shaders used in the project.
     /// @details Initialized in initShaders()
-    unique_ptr<ShaderManager> shaderManager;
+    unique_ptr<ResourceManager> shaderManager;
 
     /// @brief Responsible for rendering text on the screen.
     /// @details Initialized in initShaders()
@@ -73,8 +73,10 @@ private:
     bool mousePressedLastFrame = false;
     bool userJumpedThisFrame = false;
     bool userJumpedLastFrame = false;
+    // TODO: move to player class
     bool hasBounced = false;
 
+    // TODO: move to player class
     // Physics variables
     float vertSpeed = 0.0f; // verticle speed
     float jumpSpeed = 350.0f; // verticle speed when jumping

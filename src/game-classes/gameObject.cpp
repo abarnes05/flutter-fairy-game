@@ -76,9 +76,9 @@ void GameObject::setSize(vec2 size) { this->size = size; }
 void GameObject::setSizeX(float x)  { size.x = x; }
 void GameObject::setSizeY(float y)  { size.y = y; }
 
-void move(vec2 deltaPos);
-void moveX(float deltaWidth);
-void moveY(float deltaHeight);
+void GameObject::changePos(vec2 deltaPos)        { pos += deltaPos; }
+void GameObject::changeWidth(float deltaWidth)   { size.x += deltaWidth; }
+void GameObject::changeHeight(float deltaHeight) { size.y += deltaHeight; }
 
 // Getters
 vec2 GameObject::getPos() const      { return pos; }
