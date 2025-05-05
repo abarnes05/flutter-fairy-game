@@ -67,18 +67,19 @@ unsigned int Engine::initWindow(bool debug) {
 }
 
 void Engine::initShaders() {
-    // Load shader manager
-    shaderManager = make_unique<ResourceManager>();
+    // Load resource manager
+    resourceManager = make_unique<ResourceManager>();
 
-    // Load shader into shader manager and retrieve it
-    shapeShader = this->shaderManager->loadShader("../res/shaders/shape.vert", "../res/shaders/shape.frag",  nullptr, "shape");
+    // Load shader into resource manager and retrieve it
+    shapeShader = this->resourceManager->loadShader("../res/shaders/shape.vert", "../res/shaders/shape.frag",  nullptr, "shape");
 
     // Configure text shader and renderer
-    textShader = shaderManager->loadShader("../res/shaders/text.vert", "../res/shaders/text.frag", nullptr, "text");
-    fontRenderer = make_unique<FontRenderer>(shaderManager->getShader("text"), "../res/fonts/MxPlus_IBM_BIOS.ttf", 24);
+    textShader = resourceManager->loadShader("../res/shaders/text.vert", "../res/shaders/text.frag", nullptr, "text");
+    fontRenderer = make_unique<FontRenderer>(resourceManager->getShader("text"), "../res/fonts/MxPlus_IBM_BIOS.ttf", 24);
 
-    spriteShader = shaderManager->loadShader("../res/shaders/sprite.vert", "../res/shaders/sprite.frag", nullptr, "sprite");
-
+    // Configure sprite shader and renderer
+    spriteShader = resourceManager->loadShader("../res/shaders/sprite.vert", "../res/shaders/sprite.frag", nullptr, "sprite");
+    spriteRenderer = make_unique<SpriteRenderer>(resourceManager->getShader("sprite"));
 
     // Set uniforms that never change
     textShader.setVector2f("vertex", vec4(100, 100, .5, .5));
@@ -95,7 +96,7 @@ void Engine::initShapes() {
 
     // Init mountains
     mountains.push_back(make_unique<Triangle>(shapeShader, vec2(width/4, 300), vec2(width, 400), darkGreen));
-    mountains.push_back(make_unique<Triangle>(shapeShader, vec2(2*width/3, 300), vec2(width, 500), darkGreen);
+    mountains.push_back(make_unique<Triangle>(shapeShader, vec2(2*width/3, 300), vec2(width, 500), darkGreen));
 
     // Init end screen components
     leaderboardButton = make_unique<Rect>(shapeShader, vec2{width/2,height/2 - 15}, vec2{230, 50}, magenta);

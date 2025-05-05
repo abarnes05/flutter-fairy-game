@@ -11,8 +11,8 @@
 
 #include "resources/resourceManager.h"
 #include "font/fontRenderer.h"
+#include "resources/spriteRenderer.h"
 #include "shapes/rect.h"
-#include "shapes/shape.h"
 #include "shapes/triangle.h"
 #include "game-classes/guiManager.h"
 
@@ -39,13 +39,17 @@ private:
     /// @details Index this array with GLFW_KEY_{key} to get the state of a key.
     bool keys[1024];
 
-    /// @brief Responsible for loading and storing all the shaders used in the project.
+    /// @brief Responsible for loading and storing all the shaders and textures used in the project.
     /// @details Initialized in initShaders()
-    unique_ptr<ResourceManager> shaderManager;
+    unique_ptr<ResourceManager> resourceManager;
 
     /// @brief Responsible for rendering text on the screen.
     /// @details Initialized in initShaders()
     unique_ptr<FontRenderer> fontRenderer;
+
+    /// @brief Responsible for rendering sprites (Game objects w/ textures) on the screen.
+    /// @details Initialized in initShaders()
+    unique_ptr<SpriteRenderer> spriteRenderer;
 
     /// @brief Responsible for handling Dear ImGui code and HTTP requests
     /// @details Initialized in initWindow()
