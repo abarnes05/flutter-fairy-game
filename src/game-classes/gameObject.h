@@ -131,8 +131,7 @@ class GameObject {
         // --------------------------------------------------------
         // Collision functions
         // --------------------------------------------------------
-        virtual bool isOverlapping(const GameObject& other) const = 0;
-
+        bool checkCollision(const GameObject &other) const;
 
         bool isOverlappingPoint(const vec2 &point) const;
 

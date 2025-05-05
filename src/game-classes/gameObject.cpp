@@ -99,6 +99,17 @@ float GameObject::getRight() const       { return pos.x + (size.x / 2); }
 float GameObject::getTop() const         { return pos.y + (size.y / 2); }
 float GameObject::getBottom() const      { return pos.y - (size.y / 2); }
 
+bool GameObject::checkCollision(const GameObject &other) const {
+    // There are only two cases when rectangles are *not* overlapping:
+    //    1. when one is to the left of the other
+    //    2. when one is above the other
+    if (getLeft() > other.getRight() || getRight() < other.getLeft() ||
+        getTop() < other.getBottom() || getBottom() > other.getTop()) {
+        return false;
+        }
+    return true;
+}
+
 bool GameObject::isOverlappingPoint(const vec2 &point) const {
     // A rectangle is overlapping a point if the point is within the shape's bounding box.
     if (point.x >= getLeft() && point.x <= getRight() &&
