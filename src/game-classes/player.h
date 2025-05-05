@@ -15,8 +15,20 @@ class Obstacle;
 
 class Player : public GameObject {
 private:
-    /// @brief Initializes the vertices and indices of the square
-    void initVectors() override;
+    // Variables to keep track of score
+    int scoreCount = 0;
+    int bestScore = 0;
+    int lastSubmittedScore = 0;
+
+    // Physics variables
+    float velocity = 0.0f;
+    float gravity = 0.0f;
+    float vertSpeed = 0.0f; // verticle speed
+    float jumpSpeed = 350.0f; // verticle speed when jumping
+    float fallingConstant = -1500.0f; // gravity (pulls user down)
+
+    bool hasBounced = false;
+
 public:
 
     /// @brief Construct a new Square object
@@ -44,11 +56,7 @@ public:
     bool isOverlapping(const Rect &other) const;
     bool isOverlapping(const Shape &other) const override;
 
-    static bool isOverlappingPoint(const Rect &rect, const vec2 &point);
-    bool isOverlappingPoint(const vec2 &other) const;
-
-    static bool hasPassed(const Player& p1, const Obstacle& o2);
-    bool hasPassed(const Obstacle& other) const;
+    bool hasPassed(const Obstacle &other) const;
 };
 
 #endif //PLAYER_H
