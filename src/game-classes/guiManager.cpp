@@ -86,7 +86,7 @@ void GUIManager::imguiNewFrame() {
     ImGui::NewFrame();
 }
 
-void GUIManager::createPopup(Engine &engine) {
+void GUIManager::createPopup(Engine& engine) {
     // Always center this window when appearing
     ImVec2 center = ImGui::GetMainViewport()->GetCenter();
     ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
@@ -167,7 +167,7 @@ void GUIManager::createPopup(Engine &engine) {
     }
 }
 
-void GUIManager::createTable(Engine &engine) {
+void GUIManager::createTable(Engine& engine) {
     // Always center this window when appearing
     ImVec2 center = ImGui::GetMainViewport()->GetCenter();
     ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
@@ -231,7 +231,7 @@ bool GUIManager::getShouldLeaderboardOpen() {
 }
 
 
-bool GUIManager::postDataToServer(const string &playerName, int playerScore) {
+bool GUIManager::postDataToServer(const string& playerName, int playerScore) {
     // Store data in a JSON object
     json dataJSON;
     dataJSON["player_name"] = playerName;

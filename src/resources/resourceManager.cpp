@@ -29,10 +29,10 @@ Texture2D& ResourceManager::getTexture(std::string name) {
 void ResourceManager::clear() {
     // delete all shaders: "iter" here is const std::pair<std::string, Shader>&, so we need to use
     // "iter.second" to get the Shader, and delete the program by ID
-    for (const auto &iter: shaders)
+    for (const auto& iter: shaders)
         glDeleteProgram(iter.second.ID);
 
-    for (const auto &iter: textures)
+    for (const auto& iter: textures)
         glDeleteTextures(1, &iter.second.ID);
 }
 

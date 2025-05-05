@@ -28,9 +28,17 @@ public:
     /// @return The shader with the given name
     Shader& getShader(std::string name);
 
+    /// @brief Calls loadTextureFromFile() and stores the texture in the textures map
+    /// @param file The texture file
+    /// @param alpha
+    /// @param name Name used for the texture in the textures map
+    /// @return The texture that was loaded
     Texture2D loadTexture(const char *file, bool alpha, string name);
 
-    Texture2D getTexture(std::string name);
+    /// @brief Returns a reference to the texture with the given name in the textures map
+    /// @param name The name of the texture
+    /// @return The texture with the given name
+    Texture2D& getTexture(std::string name);
 
      /// @brief Clears the shaders map and the textures map
     void clear();
@@ -53,7 +61,7 @@ private:
     /// @brief Loads and compiles a texture from a file
     /// @details This function is private because we only want to load textures from within this class
     /// @param file The texture file
-    /// @param alpha The
+    /// @param alpha
     /// @return The texture that was loaded
     Texture2D loadTextureFromFile(const char *file, bool alpha);
 };

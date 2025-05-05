@@ -36,18 +36,18 @@ public:
     /// @param pos The position of the square
     /// @param size The size of the square
     /// @param color The color of the square
-    Player(Shader &shader, vec2 pos, vec2 size, struct color color);
+    Player(Shader& shader, vec2 pos, vec2 size, struct color color);
 
-    Player(Player const &other);
+    Player(Player const& other);
 
     /// @brief Destroy the Square object and delete it's VAO and VBO
     ~Player();
 
     void update(float deltaTime);
 
-    bool reactToCollision(const GameObject &other);
+    bool reactToCollision(const GameObject& other);
 
-    bool hasPassed(const Obstacle &other) const;
+    bool hasPassed(const Obstacle& other) const;
 };
 
 #endif //PLAYER_H

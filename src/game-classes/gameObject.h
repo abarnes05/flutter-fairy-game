@@ -26,7 +26,7 @@ struct color {
     color(float r, float g, float b, float a) : vec(r, g, b, a) {}
 
     /* Overloaded Operator */
-    friend std::ostream &operator<<(std::ostream &outs, const color &c) {
+    friend std::ostream& operator<<(std::ostream& outs, const color& c) {
         outs << "Red: " << c.red << ", Green: " << c.green << ", Blue: " << c.blue << ", Alpha: " << c.alpha;
         return outs;
     }
@@ -114,14 +114,14 @@ class GameObject {
         // --------------------------------------------------------
         // Collision functions
         // --------------------------------------------------------
-        bool checkCollision(const GameObject &other) const;
+        bool checkCollision(const GameObject& other) const;
 
-        bool isOverlappingPoint(const vec2 &point) const;
+        bool isOverlappingPoint(const vec2& point) const;
 
 protected:
         /// @brief Shader used to draw all abstract game objects.
         /// @note This will need to be a pointer for custom shaders.
-        Shader &shader;
+        Shader& shader;
 
         /// @brief The position of the game object
         vec2 pos;

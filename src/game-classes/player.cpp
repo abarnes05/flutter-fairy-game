@@ -4,7 +4,7 @@
 
 #include "player.h"
 
-Player::Player(Shader & shader, vec2 pos, vec2 size, struct color color)
+Player::Player(Shader& shader, vec2 pos, vec2 size, struct color color)
     : GameObject(shader, pos, size, color) {}
 
 Player::Player(Player const& other) : GameObject(other) {}
@@ -17,7 +17,7 @@ void Player::update(float deltaTime) {
     gravity = fallingConstant * deltaTime;
 }
 
-bool Player::reactToCollision(const GameObject &other) {
+bool Player::reactToCollision(const GameObject& other) {
     if (checkCollision(other)) {
         if (dynamic_cast<const Obstacle*>(&other) && !hasBounced) {
             // Player bounces with slightly less speed than a jump
@@ -39,7 +39,7 @@ bool Player::reactToCollision(const GameObject &other) {
     return false;
 }
 
-bool Player::hasPassed(const Obstacle &obst) const {
+bool Player::hasPassed(const Obstacle& obst) const {
     if (getLeft() > obst.getLeft() && getLeft() > obst.getRight()) {
         return true;
     }

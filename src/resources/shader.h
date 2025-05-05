@@ -19,7 +19,7 @@ class Shader {
 
         /// @brief Inform OpenGL to use this shader
         /// @return A pointer to this shader object (for method chaining)
-        Shader &use();
+        Shader& use();
 
         /// @brief Compile the shader from given source code
         /// @details Creates, compiles and links the shader
@@ -55,7 +55,7 @@ class Shader {
         /// @param name name of the uniform
         /// @param value glm::vec2 values to set
         /// @param useShader boolean to indicate whether to use this shader
-        void setVector2f(const char *name, const glm::vec2 &value) const;
+        void setVector2f(const char *name, const glm::vec2& value) const;
 
         /// @brief set a uniform vector of three floats in the shader
         /// @param name name of the uniform
@@ -67,7 +67,7 @@ class Shader {
         /// @param name name of the uniform
         /// @param value glm::vec3 values to set
         /// @param useShader boolean to indicate whether to use this shader
-        void setVector3f(const char *name, const glm::vec3 &value) const;
+        void setVector3f(const char *name, const glm::vec3& value) const;
 
         /// @brief set a uniform vector of four floats in the shader
         /// @param name name of the uniform
@@ -79,13 +79,13 @@ class Shader {
         /// @param name name of the uniform
         /// @param value glm::vec4 values to set
         /// @param useShader boolean to indicate whether to use this shader
-        void setVector4f(const char *name, const glm::vec4 &value) const;
+        void setVector4f(const char *name, const glm::vec4& value) const;
 
         /// @brief set a uniform matrix of four floats in the shader
         /// @param name name of the uniform
         /// @param matrix glm::mat4 values to set
         /// @param useShader boolean to indicate whether to use this shader
-        void setMatrix4(const char *name, const glm::mat4 &matrix) const;
+        void setMatrix4(const char *name, const glm::mat4& matrix) const;
 
     private:
         /// @brief Checks if compilation or linking failed and if so, print the error logs
