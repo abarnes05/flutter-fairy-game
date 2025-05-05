@@ -4,8 +4,8 @@
 
 #include "player.h"
 
-Player::Player(Shader& shader, vec2 pos, vec2 size, struct color color)
-    : GameObject(shader, pos, size, color) {}
+Player::Player(Texture2D& texture, Shader& shader, vec2 pos, vec2 size, vec3 color)
+    : GameObject(texture, shader, pos, size, color) {}
 
 Player::Player(Player const& other) : GameObject(other) {}
 

@@ -25,7 +25,7 @@ public:
     /// @param pos The position of the square
     /// @param size The size of the square
     /// @param color The color of the square
-    Obstacle(Shader& shader, vec2 pos, vec2 size, struct color color);
+    Obstacle(Texture2D& texture, Shader& shader, vec2 pos, vec2 size, vec3 color = vec3(1.0f));
 
     Obstacle(Obstacle const& other);
 

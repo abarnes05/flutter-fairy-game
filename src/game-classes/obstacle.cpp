@@ -5,15 +5,9 @@
 #include "obstacle.h"
 #include "player.h"
 
-Obstacle::Obstacle(Shader& shader, vec2 pos, vec2 size, struct color color)
-    : GameObject(shader, pos, size, color) {
+Obstacle::Obstacle(Texture2D& texture, Shader& shader, vec2 pos, vec2 size, vec3 color)
+    : GameObject(texture, shader, pos, size, color) {}
 
-}
+Obstacle::Obstacle(Obstacle const& other) : GameObject(other) {}
 
-Obstacle::Obstacle(Obstacle const& other) : GameObject(other) {
-
-}
-
-Obstacle::~Obstacle() {
-
-}
+Obstacle::~Obstacle() {}
