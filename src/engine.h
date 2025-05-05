@@ -6,6 +6,9 @@
 #include <iostream>
 #include <utility>
 #include <string>
+#include <random>
+#include <ctime>
+
 #include <GLFW/glfw3.h>
 #include <imgui.h>
 

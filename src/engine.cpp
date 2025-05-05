@@ -1,6 +1,4 @@
 #include "engine.h"
-#include <cstdlib>
-#include <ctime>
 
 const color skyBlue(135/255.0, 206/255.0, 250/255.0);
 const color grassGreen(26/255.0, 176/255.0, 56/255.0);
@@ -104,32 +102,36 @@ void Engine::initShapes() {
     scoreBox = make_unique<Rect>(shapeShader, vec2{width/2,height/2 + 130}, vec2{150, 200}, color{144/255.0, 238/255.0, 144/255.0, 1});
 
     // Init top and bottom obstacles
-    float gapHeight = 300.0f;
+    float gapHeight = 200.0f;
+    float obstWidth = 80.0f;
+    float obstHeight = 600.0f;
     int totalObstWidth = 0;
-    vec2 topObstSize;
-    vec2 bottomObstSize;
-    srand(time(0));
-    while (totalObstWidth < width + 500) {
-        // Top obstacle height between 50-300
-        topObstSize.y = rand() % 301 + 50;
-        // Top obstacle width
-        topObstSize.x = 80;
+    vec2 obstSize = vec2{obstWidth, obstHeight};
+    vec2 topObstPos;
+    vec2 bottomObstPos;
+
+    // Create random number generator
+    std::random_device rd;
+    std::mt19937 generator(rd());
+    // Set the range of numbers that will be generated
+    std::uniform_real_distribution<> distribution(640.0f, 1028.0f);
+
+    while (totalObstWidth < width + 1000) {
+        topObstPos.x = totalObstWidth + (obstSize.x / 2.0) + 1000; // this line makes the obstacles start off-screen
+        // Top obstacle pos between 640-1028 (for obstacles of on-screen height of 40-428)
+        topObstPos.y = distribution(generator);
         // Push top obstacles to vector
-        topObst.push_back(make_unique<Rect>(shapeShader,
-                                               vec2(totalObstWidth + (topObstSize.x / 2.0) + 1000, // this line makes the obstacles start off-screen
-                                                    (height - topObstSize.y / 2.0)),
-                                               topObstSize, lightPink));
-        // Bottom obstacle width
-        bottomObstSize.x = 80;
-        // Bottom obstacle height based off of top obstacle height
-        bottomObstSize.y = height - topObstSize.y - gapHeight;
+        topObst.push_back(make_unique<Rect>(shapeShader, topObstPos, obstSize, lightPink));
+
+        // Bottom obstacle position based off of top obstacle position
+        bottomObstPos.y = topObstPos.y - (obstHeight + gapHeight);
         // Push bottom obstacles to vector
         bottomObst.push_back(make_unique<Rect>(shapeShader,
-                                               vec2(totalObstWidth + (bottomObstSize.x / 2.0) + 1000, // this line makes the obstacles start off-screen
-                                                    ((bottomObstSize.y / 2.0) + 100)),
-                                               bottomObstSize, lightPink));
+                                               vec2(totalObstWidth + (obstSize.x / 2.0) + 1000, // this line makes the obstacles start off-screen
+                                                    bottomObstPos.y),
+                                               obstSize, lightPink));
         // The width between each obstacle
-        totalObstWidth += topObstSize.x + 200;
+        totalObstWidth += obstSize.x + 200;
     }
 }
 
