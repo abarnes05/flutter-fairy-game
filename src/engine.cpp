@@ -95,12 +95,7 @@ void Engine::initShapes() {
 
     // Init mountains
     mountains.push_back(make_unique<Triangle>(shapeShader, vec2(width/4, 300), vec2(width, 400), darkGreen));
-    mountains.push_back(make_unique<Triangle>(shapeShader, vec2(2*width/3, 300), vec2(width, 500), darkGreen));
-
-    // Init clouds
-    clouds.push_back(Cloud(shapeShader, vec2(200, 500)));
-    clouds.push_back(Cloud(shapeShader, vec2(400, 520)));
-    clouds.push_back(Cloud(shapeShader, vec2(325, 480)));
+    mountains.push_back(make_unique<Triangle>(shapeShader, vec2(2*width/3, 300), vec2(width, 500), darkGreen);
 
     // Init end screen components
     leaderboardButton = make_unique<Rect>(shapeShader, vec2{width/2,height/2 - 15}, vec2{230, 50}, magenta);
@@ -232,10 +227,6 @@ void Engine::update() {
 
     // Update code differently depending on game state
     if (screen == Start) {
-        // Update clouds
-        for (Cloud& c : clouds) {
-            c.moveXWithinBounds(-1, width);
-        }
         // Reset user position after restarting game
         user->setPos(vec2(width/2, height/2));
         // Reset user bounced variable
@@ -261,12 +252,7 @@ void Engine::update() {
             vertSpeed = jumpSpeed; // verticle speed when the user is jumping
         }
         user->moveY(velocity); // update user's verticle position by adding the velocity
-        vertSpeed += gravity; // verticle speed is constantly being decreased by force of gravity
-
-        // Update clouds
-        for (Cloud& c : clouds) {
-            c.moveXWithinBounds(-1, width);
-        }
+        vertSpeed += gravity; // verticle speed is constantly being decreased by force of
 
         // Update top obstacles
         for (int i = 0; i < topObst.size(); ++i) {
@@ -369,11 +355,6 @@ void Engine::render() {
                 m->draw();
             }
 
-            // Draw clouds
-            for (Cloud& c : clouds) {
-                c.setUniformsAndDraw();
-            }
-
             // Draw grass
             grass->setUniforms();
             grass->draw();
@@ -406,11 +387,6 @@ void Engine::render() {
             for (const unique_ptr<Triangle>& m : mountains) {
                 m->setUniforms();
                 m->draw();
-            }
-
-            // Draw clouds
-            for (Cloud& c : clouds) {
-                c.setUniformsAndDraw();
             }
 
             // Draw grass
@@ -446,11 +422,6 @@ void Engine::render() {
                 m->draw();
             }
 
-            // Draw clouds
-            for (Cloud& c : clouds) {
-                c.setUniformsAndDraw();
-            }
-
             // Draw grass
             grass->setUniforms();
             grass->draw();
@@ -482,11 +453,6 @@ void Engine::render() {
             for (const unique_ptr<Triangle>& m : mountains) {
                 m->setUniforms();
                 m->draw();
-            }
-
-            // Draw clouds
-            for (Cloud& c : clouds) {
-                c.setUniformsAndDraw();
             }
 
             // Draw grass
@@ -543,11 +509,6 @@ void Engine::render() {
             for (const unique_ptr<Triangle>& m : mountains) {
                 m->setUniforms();
                 m->draw();
-            }
-
-            // Draw clouds
-            for (Cloud& c : clouds) {
-                c.setUniformsAndDraw();
             }
 
             // Draw grass

@@ -11,7 +11,6 @@
 
 #include "resources/resourceManager.h"
 #include "font/fontRenderer.h"
-#include "shapes/Cloud.h"
 #include "shapes/rect.h"
 #include "shapes/shape.h"
 #include "shapes/triangle.h"
@@ -63,7 +62,6 @@ private:
     vector<unique_ptr<Rect>> topObst;
     vector<unique_ptr<Rect>> bottomObst;
     vector<unique_ptr<Triangle>> mountains;
-    vector<Cloud> clouds;
     unique_ptr<Rect> scoreBox;
     unique_ptr<Rect> leaderboardButton;
     unique_ptr<Rect> restartButton;
