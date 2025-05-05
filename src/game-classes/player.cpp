@@ -45,17 +45,11 @@ void Player::initVectors() {
     });
 }
 
-bool Player::isOverlapping(const GameObject& other) const {
-    return isOverlapping(*this, other);
 }
 
-bool Player::hasPassed(const Player& p1, const Obstacle& o2) {
-    if (p1.getLeft() > g2.getLeft() && p1.getLeft() > g2.getRight()) {
+bool Player::hasPassed(const Obstacle &obst) const {
+    if (getLeft() > obst.getLeft() && getLeft() > obst.getRight()) {
         return true;
     }
     return false;
-}
-
-bool Player::hasPassed(const GameObject& other) const {
-    return hasPassed(*this, other);
 }
