@@ -134,15 +134,7 @@ class GameObject {
         virtual bool isOverlapping(const GameObject& other) const = 0;
 
 
-        // --------------------------------------------------------
-        // Drawing functions
-        // --------------------------------------------------------
-
-        /// @brief Sets the uniform variables from members, and calls the virtual draw function
-        virtual void setUniforms() const;
-
-        /// @brief Pure virtual function to draw the shape.
-        virtual void draw() const = 0;
+        bool isOverlappingPoint(const vec2 &point) const;
 
 protected:
         /// @brief Shader used to draw all abstract game objects.

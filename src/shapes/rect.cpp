@@ -70,17 +70,13 @@ bool Rect::isOverlapping(const Shape &other) const {
     return false;
 }
 
-bool Rect::isOverlappingPoint(const Rect &rect, const vec2 &point) {
+bool Rect::isOverlappingPoint(const vec2 &point) const {
     // A rectangle is overlapping a point if the point is within the shape's bounding box.
-    if (point.x >= rect.getLeft() && point.x <= rect.getRight() &&
-        point.y >= rect.getBottom() && point.y <= rect.getTop()) {
+    if (point.x >= getLeft() && point.x <= getRight() &&
+        point.y >= getBottom() && point.y <= getTop()) {
         return true;
         }
     return false;
-}
-
-bool Rect::isOverlappingPoint(const vec2 &other) const {
-    return isOverlappingPoint(*this, other);
 }
 
 bool Rect::hasPassed(const Rect &r1, const Rect &r2) {

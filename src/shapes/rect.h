@@ -39,8 +39,7 @@ public:
     bool isOverlapping(const Rect &other) const;
     bool isOverlapping(const Shape &other) const override;
 
-    static bool isOverlappingPoint(const Rect &rect, const vec2 &point);
-    bool isOverlappingPoint(const vec2 &other) const;
+    bool isOverlappingPoint(const vec2 &point) const;
 
     static bool hasPassed(const Rect &r1, const Rect &r2);
     bool hasPassed(const Rect &other) const;

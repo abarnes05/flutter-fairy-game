@@ -160,8 +160,8 @@ void Engine::processInput() {
 
     // Mouse position is inverted because the origin of the window is in the top left corner
     MouseY = height - MouseY; // invert y-axis of mouse position
-    bool rButtonOverlapsMouse = restartButton->isOverlappingPoint(*restartButton, vec2(MouseX, MouseY));
-    bool lButtonOverlapsMouse = leaderboardButton->isOverlappingPoint(*leaderboardButton, vec2(MouseX, MouseY));
+    bool rButtonOverlapsMouse = restartButton->isOverlappingPoint(vec2(MouseX, MouseY));
+    bool lButtonOverlapsMouse = leaderboardButton->isOverlappingPoint(vec2(MouseX, MouseY));
 
     // Variables to keep track of whether the user clicked the mouse or jumped
     bool mousePressed = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
