@@ -13,7 +13,7 @@ SpriteRenderer::~SpriteRenderer() {
     glDeleteVertexArrays(1, &this->quadVAO);
 }
 
-void SpriteRenderer::renderSprite(Texture2D& texture, glm::vec2 position, glm::vec2 size, glm::vec3 color) {
+void SpriteRenderer::drawSprite(Texture2D& texture, vec2 position, vec2 size, vec3 color) {
     // Prepare transformations
     this->shader.use();
 

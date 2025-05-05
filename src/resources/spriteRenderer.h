@@ -39,7 +39,7 @@ public:
      * @param size The size of the sprite
      * @param color The color of the sprite
      */
-    void renderSprite(Texture2D& texture, glm::vec2 position, glm::vec2 size, glm::vec3 color = glm::vec3(1.0f));
+    void drawSprite(Texture2D& texture, vec2 position, vec2 size, vec3 color = vec3(1.0f));
 
 private:
     /**
