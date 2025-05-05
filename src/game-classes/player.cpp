@@ -17,6 +17,15 @@ void Player::update(float deltaTime) {
     gravity = fallingConstant * deltaTime;
 }
 
+void Player::reset(float width, float height) {
+    // Reset player position after restarting game
+    pos = vec2(width/2, height/2);
+    // Reset player bounced variable
+    hasBounced = false;
+    // Reset score
+    scoreCount = 0;
+}
+
 bool Player::reactToCollision(const GameObject& other) {
     if (checkCollision(other)) {
         if (dynamic_cast<const Obstacle*>(&other) && !hasBounced) {
@@ -35,7 +44,7 @@ bool Player::reactToCollision(const GameObject& other) {
     }
     // The user will continue falling after hitting an obstacle
     moveY(velocity);
-    vertSpeed += gravity
+    vertSpeed += gravity;
     return false;
 }
 

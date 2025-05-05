@@ -45,6 +45,8 @@ public:
 
     void update(float deltaTime);
 
+    void reset(float width, float height);
+
     bool reactToCollision(const GameObject& other);
 
     bool hasPassed(const Obstacle& other) const;
