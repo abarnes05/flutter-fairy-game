@@ -47,14 +47,9 @@ public:
     /// @brief Binds the VAO and calls the virtual draw function
     void draw() const override;
 
-    float getLeft() const override;
-    float getRight() const override;
-    float getTop() const override;
-    float getBottom() const override;
+    void update(float deltaTime);
 
-    static bool isOverlapping(const Rect &r1, const Rect &r2);
-    bool isOverlapping(const Rect &other) const;
-    bool isOverlapping(const Shape &other) const override;
+    bool reactToCollision(const GameObject &other);
 
     bool hasPassed(const Obstacle &other) const;
 };
