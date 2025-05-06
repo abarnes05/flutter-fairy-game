@@ -16,7 +16,6 @@
 #include "font/fontRenderer.h"
 #include "resources/spriteRenderer.h"
 #include "shapes/rect.h"
-#include "shapes/triangle.h"
 #include "game-classes/guiManager.h"
 
 using std::vector, std::pair, std::unique_ptr, std::make_unique,
@@ -68,7 +67,6 @@ private:
     unique_ptr<Rect> grass;
     vector<unique_ptr<Rect>> topObst;
     vector<unique_ptr<Rect>> bottomObst;
-    vector<unique_ptr<Triangle>> mountains;
     unique_ptr<Rect> scoreBox;
     unique_ptr<Rect> leaderboardButton;
     unique_ptr<Rect> restartButton;

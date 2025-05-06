@@ -83,6 +83,12 @@ void Engine::initShaders() {
     textShader.setVector2f("vertex", vec4(100, 100, .5, .5));
     shapeShader.use();
     shapeShader.setMatrix4("projection", this->PROJECTION);
+    spriteShader.use();
+    spriteShader.setMatrix4("projection", this->PROJECTION);
+    spriteShader.setInteger("textureSampler", 0);
+
+    // Load textures
+    resourceManager->loadTexture("res/textures/background.png", true, "background");
 }
 
 void Engine::initShapes() {
@@ -91,10 +97,6 @@ void Engine::initShapes() {
 
     // Init grass
     grass = make_unique<Rect>(shapeShader, vec2(width/2, 100/2), vec2(width, 100), lightGreen);
-
-    // Init mountains
-    mountains.push_back(make_unique<Triangle>(shapeShader, vec2(width/4, 300), vec2(width, 400), darkGreen));
-    mountains.push_back(make_unique<Triangle>(shapeShader, vec2(2*width/3, 300), vec2(width, 500), darkGreen));
 
     // Init end screen components
     leaderboardButton = make_unique<Rect>(shapeShader, vec2{width/2,height/2 - 15}, vec2{230, 50}, magenta);
@@ -343,24 +345,19 @@ void Engine::update() {
 
 // TODO: Figure out how to add pixel art to all shapes
 void Engine::render() {
-    glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
+    glClearColor(1.0f, 1.0f, 1.0f, 0.0f);
     glClear(GL_COLOR_BUFFER_BIT);
-
     // Render differently depending on game state
     switch (screen) {
         case Start: {
+            // Set shader to draw sprites
+            spriteShader.use();
+
+            // Draw background
+            spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
+
             // Set shader to draw shapes
             shapeShader.use();
-
-            // Draw mountains
-            for (const unique_ptr<Triangle>& m : mountains) {
-                m->setUniforms();
-                m->draw();
-            }
-
-            // Draw grass
-            grass->setUniforms();
-            grass->draw();
 
             // Draw obstacles
             for (const unique_ptr<Rect>& o : topObst) {
@@ -371,6 +368,10 @@ void Engine::render() {
                 o->setUniforms();
                 o->draw();
             }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
 
             // Draw user
             user->setUniforms();
@@ -384,17 +385,13 @@ void Engine::render() {
             break;
         }
         case Play: {
+            // Set shader to draw sprites
+            spriteShader.use();
+
+            // Draw background
+            spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
+
             shapeShader.use();
-
-            // Draw mountains
-            for (const unique_ptr<Triangle>& m : mountains) {
-                m->setUniforms();
-                m->draw();
-            }
-
-            // Draw grass
-            grass->setUniforms();
-            grass->draw();
 
             // Draw obstacles
             for (const unique_ptr<Rect>& o : topObst) {
@@ -405,6 +402,10 @@ void Engine::render() {
                 o->setUniforms();
                 o->draw();
             }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
 
             // Draw user
             user->setUniforms();
@@ -417,17 +418,13 @@ void Engine::render() {
             break;
         }
         case Lose: {
+            // Set shader to draw sprites
+            spriteShader.use();
+
+            // Draw background
+            spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
+
             shapeShader.use();
-
-            // Draw mountains
-            for (const unique_ptr<Triangle>& m : mountains) {
-                m->setUniforms();
-                m->draw();
-            }
-
-            // Draw grass
-            grass->setUniforms();
-            grass->draw();
 
             // Draw obstacles
             for (const unique_ptr<Rect>& o : topObst) {
@@ -438,6 +435,10 @@ void Engine::render() {
                 o->setUniforms();
                 o->draw();
             }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
 
             // Draw user
             user->setUniforms();
@@ -450,17 +451,13 @@ void Engine::render() {
             break;
         }
         case End: {
+            // Set shader to draw sprites
+            spriteShader.use();
+
+            // Draw background
+            spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
+
             shapeShader.use();
-
-            // Draw mountains
-            for (const unique_ptr<Triangle>& m : mountains) {
-                m->setUniforms();
-                m->draw();
-            }
-
-            // Draw grass
-            grass->setUniforms();
-            grass->draw();
 
             // Draw obstacles
             for (const unique_ptr<Rect>& o : topObst) {
@@ -471,6 +468,10 @@ void Engine::render() {
                 o->setUniforms();
                 o->draw();
             }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
 
             // Draw user
             user->setUniforms();
@@ -506,17 +507,13 @@ void Engine::render() {
             break;
         }
         case Leaderboard: {
+            // Set shader to draw sprites
+            spriteShader.use();
+
+            // Draw background
+            spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
+
             shapeShader.use();
-
-            // Draw mountains
-            for (const unique_ptr<Triangle>& m : mountains) {
-                m->setUniforms();
-                m->draw();
-            }
-
-            // Draw grass
-            grass->setUniforms();
-            grass->draw();
 
             // Draw obstacles
             for (const unique_ptr<Rect>& o : topObst) {
@@ -527,6 +524,10 @@ void Engine::render() {
                 o->setUniforms();
                 o->draw();
             }
+
+            // Draw grass
+            grass->setUniforms();
+            grass->draw();
 
             // Draw user
             user->setUniforms();
