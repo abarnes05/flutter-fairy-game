@@ -226,9 +226,9 @@ void Engine::update() {
     float currentFrame = glfwGetTime();
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
-    // // Calculate velocity and gravity (framerate dependent)
-    // float velocity = vertSpeed * deltaTime;
-    // float gravity = fallingConstant * deltaTime;
+    // Calculate velocity and gravity (framerate dependent)
+    float velocity = vertSpeed * deltaTime;
+    float gravity = fallingConstant * deltaTime;
 
     // Update code differently depending on game state
     if (screen == Start) {
@@ -318,28 +318,27 @@ void Engine::update() {
         }
 
         // If user has collided with the grass, it stops on top of the grass
-        // if (grass->isOverlapping(*user)) {
-        //     // User pos is set so it won't phase through the grass
-        //     user->setPosY(grass->getTop() + (user->getSizeY() / 2));
-        //     // User has fallen to grass so verticle speed is set to 0
-        //     vertSpeed = 0;
+        if (grass->isOverlapping(*user)) {
+            // User pos is set so it won't phase through the grass
+            user->setPosY(grass->getTop() + (user->getSizeY() / 2));// User has fallen to grass so verticle speed is set to 0
+            vertSpeed = 0;
             screen = End;
-        // }
+        }
 
         // If the user has hit a bottom obstacle, it will bounce off of it before falling to grass
         for (const unique_ptr<Rect>& o : bottomObst) {
-        //     if (o->isOverlapping(*user) && !hasBounced) {
-        //         // User bounces with slightly less speed than a jump
-        //         vertSpeed = jumpSpeed * 0.85f;
-        //         // Make sure user only bounces once
-        //         hasBounced = true;
-        //         // Don't need to check other obstacles if user bounced
-        //         break;
-        //     }
-        // }
-        // // The user will continue falling after hitting an obstacle
-        // user->moveY(velocity);
-        // vertSpeed += gravity;
+            if (o->isOverlapping(*user) && !hasBounced) {
+                // User bounces with slightly less speed than a jump
+                vertSpeed = jumpSpeed * 0.85f;
+                // Make sure user only bounces once
+                hasBounced = true;
+                // Don't need to check other obstacles if user bounced
+                break;
+            }
+        }
+        // The user will continue falling after hitting an obstacle
+        user->moveY(velocity);
+        vertSpeed += gravity;
     }
 }
 
