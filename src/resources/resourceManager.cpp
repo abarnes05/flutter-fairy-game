@@ -93,7 +93,7 @@ Texture2D ResourceManager::loadTextureFromFile(const char *file, bool alpha) {
     if (data) {
         texture.generate(width, height, data);
     } else {
-        std::cout << "Failed to load texture" << std::endl;
+        std::cout << "Failed to load texture at path: " << file << std::endl;
     }
     // and finally free image data
     stbi_image_free(data);

@@ -30,7 +30,7 @@ public:
 
     /// @brief Calls loadTextureFromFile() and stores the texture in the textures map
     /// @param file The texture file
-    /// @param alpha
+    /// @param alpha Bool value that represents whether the format of the texture is GL_RGB or GL_RGBA
     /// @param name Name used for the texture in the textures map
     /// @return The texture that was loaded
     Texture2D loadTexture(const char *file, bool alpha, string name);
@@ -61,7 +61,7 @@ private:
     /// @brief Loads and compiles a texture from a file
     /// @details This function is private because we only want to load textures from within this class
     /// @param file The texture file
-    /// @param alpha
+    /// @param alpha Bool value that represents whether the format of the texture is GL_RGB or GL_RGBA
     /// @return The texture that was loaded
     Texture2D loadTextureFromFile(const char *file, bool alpha);
 };
