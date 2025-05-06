@@ -15,10 +15,12 @@ using glm::vec2, glm::vec3;
 
 class Player : public GameObject {
 private:
-    // Variables to keep track of score
-    int scoreCount = 0;
-    int bestScore = 0;
-    int lastSubmittedScore = 0;
+
+public:
+    // // Variables to keep track of score
+    // int scoreCount = 0;
+    // int bestScore = 0;
+    // int lastSubmittedScore = 0;
 
     // Physics variables
     float velocity = 0.0f;
@@ -29,7 +31,6 @@ private:
 
     bool hasBounced = false;
 
-public:
     /// @brief Construct a new Square object
     /// @details This constructor will call the InitRenderData function.
     /// @param shader The shader to use

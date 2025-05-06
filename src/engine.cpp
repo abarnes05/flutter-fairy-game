@@ -89,14 +89,17 @@ void Engine::initShaders() {
 
     // Load textures
     resourceManager->loadTexture("res/textures/background.png", true, "background");
+    resourceManager->loadTexture("res/textures/grass.png", true, "grass");
+    resourceManager->loadTexture("res/textures/fairy.png", true, "fairy");
+    resourceManager->loadTexture("res/textures/obstacle.png", true, "obstacle");
 }
 
 void Engine::initShapes() {
     // Init user
-    user = make_unique<Rect>(shapeShader, vec2(width/2, height/2), vec2(64, 64), white);
+    user = make_unique<Player>(resourceManager->getTexture("fairy"), spriteShader, vec2(width/2, height/2), vec2(64, 64));
 
     // Init grass
-    grass = make_unique<Rect>(shapeShader, vec2(width/2, 100/2), vec2(width, 100), lightGreen);
+    grass = make_unique<GameObject>(resourceManager->getTexture("grass"), spriteShader, vec2(width/2, 100/2), vec2(width, 100));
 
     // Init end screen components
     leaderboardButton = make_unique<Rect>(shapeShader, vec2{width/2,height/2 - 15}, vec2{230, 50}, magenta);
@@ -123,15 +126,13 @@ void Engine::initShapes() {
         // Top obstacle pos between 640-1028 (for obstacles of on-screen height of 40-428)
         topObstPos.y = distribution(generator);
         // Push top obstacles to vector
-        topObst.push_back(make_unique<Rect>(shapeShader, topObstPos, obstSize, lightPink));
+        topObst.push_back(make_unique<Obstacle>(resourceManager->getTexture("obstacle"), spriteShader, topObstPos, obstSize));
 
         // Bottom obstacle position based off of top obstacle position
         bottomObstPos.y = topObstPos.y - (obstHeight + gapHeight);
         // Push bottom obstacles to vector
-        bottomObst.push_back(make_unique<Rect>(shapeShader,
-                                               vec2(totalObstWidth + (obstSize.x / 2.0) + 1000, // this line makes the obstacles start off-screen
-                                                    bottomObstPos.y),
-                                               obstSize, lightPink));
+        bottomObst.push_back(make_unique<Obstacle>(resourceManager->getTexture("obstacle"), spriteShader,
+                                vec2(totalObstWidth + (obstSize.x / 2.0) + 1000, bottomObstPos.y), obstSize));
         // The width between each obstacle
         totalObstWidth += obstSize.x + 200;
     }
@@ -226,16 +227,15 @@ void Engine::update() {
     float currentFrame = glfwGetTime();
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
-    // Calculate velocity and gravity (framerate dependent)
-    float velocity = vertSpeed * deltaTime;
-    float gravity = fallingConstant * deltaTime;
+    // Calculate velocity and gravity using deltaTime
+    user->update(deltaTime);
 
     // Update code differently depending on game state
     if (screen == Start) {
         // Reset user position after restarting game
         user->setPos(vec2(width/2, height/2));
         // Reset user bounced variable
-        hasBounced = false;
+        user->hasBounced = false;
         // Reset score
         scoreCount = 0;
 
@@ -254,10 +254,10 @@ void Engine::update() {
     else if (screen == Play) {
         // Update user
         if (userJumpedThisFrame) {
-            vertSpeed = jumpSpeed; // verticle speed when the user is jumping
+            user->vertSpeed = user->jumpSpeed; // verticle speed when the user is jumping
         }
-        user->moveY(velocity); // update user's verticle position by adding the velocity
-        vertSpeed += gravity; // verticle speed is constantly being decreased by force of
+        user->moveY(user->velocity); // update user's verticle position by adding the velocity
+        user->vertSpeed += user->gravity; // verticle speed is constantly being decreased by force of
 
         // Update top obstacles
         for (int i = 0; i < topObst.size(); ++i) {
@@ -291,23 +291,23 @@ void Engine::update() {
         }
 
         // Collision detection for top obstacles
-        for (const unique_ptr<Rect>& o : topObst) {
+        for (const unique_ptr<Obstacle>& o : topObst) {
             // End game if user collides with top obstacles
-            if (o->isOverlapping(*user)) {
+            if (user->checkCollision(*o)) {
                 screen = Lose;
             }
         }
 
         // Collision detection for bottom obstacles
-        for (const unique_ptr<Rect>& o : bottomObst) {
+        for (const unique_ptr<Obstacle>& o : bottomObst) {
             // End game if user collides with bottom obstacles
-            if (o->isOverlapping(*user)) {
+            if (user->checkCollision(*o)) {
                 screen = Lose;
             }
         }
 
         // Collision detection for grass, end game if user collides with grass
-        if (grass->isOverlapping(*user)) {
+        if (user->checkCollision(*grass)) {
             screen = Lose;
         }
     }
@@ -318,34 +318,31 @@ void Engine::update() {
         }
 
         // If user has collided with the grass, it stops on top of the grass
-        if (grass->isOverlapping(*user)) {
-            // User pos is set so it won't phase through the grass
-            user->setPosY(grass->getTop() + (user->getSizeY() / 2));// User has fallen to grass so verticle speed is set to 0
-            vertSpeed = 0;
+        if (user->reactToCollision(*grass)) {
             screen = End;
         }
 
         // If the user has hit a bottom obstacle, it will bounce off of it before falling to grass
-        for (const unique_ptr<Rect>& o : bottomObst) {
-            if (o->isOverlapping(*user) && !hasBounced) {
+        for (const unique_ptr<Obstacle>& o : bottomObst) {
+            if (user->checkCollision(*o) && !user->hasBounced) {
                 // User bounces with slightly less speed than a jump
-                vertSpeed = jumpSpeed * 0.85f;
+                user->vertSpeed = user->jumpSpeed * 0.85f;
                 // Make sure user only bounces once
-                hasBounced = true;
+                user->hasBounced = true;
                 // Don't need to check other obstacles if user bounced
                 break;
             }
         }
         // The user will continue falling after hitting an obstacle
-        user->moveY(velocity);
-        vertSpeed += gravity;
+        user->moveY(user->velocity);
+        user->vertSpeed += user->gravity;
     }
 }
 
-// TODO: Figure out how to add pixel art to all shapes
 void Engine::render() {
     glClearColor(1.0f, 1.0f, 1.0f, 0.0f);
     glClear(GL_COLOR_BUFFER_BIT);
+
     // Render differently depending on game state
     switch (screen) {
         case Start: {
@@ -355,26 +352,19 @@ void Engine::render() {
             // Draw background
             spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
 
-            // Set shader to draw shapes
-            shapeShader.use();
-
             // Draw obstacles
-            for (const unique_ptr<Rect>& o : topObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : topObst) {
+                o->draw(*spriteRenderer);
             }
-            for (const unique_ptr<Rect>& o : bottomObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : bottomObst) {
+                o->draw(*spriteRenderer);
             }
 
             // Draw grass
-            grass->setUniforms();
-            grass->draw();
+            grass->draw(*spriteRenderer);
 
-            // Draw user
-            user->setUniforms();
-            user->draw();
+            // Draw player
+            user->draw(*spriteRenderer);
 
             // Draw game title
             string message = "Flutter Fairy!";
@@ -393,22 +383,18 @@ void Engine::render() {
             shapeShader.use();
 
             // Draw obstacles
-            for (const unique_ptr<Rect>& o : topObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : topObst) {
+                o->draw(*spriteRenderer);
             }
-            for (const unique_ptr<Rect>& o : bottomObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : bottomObst) {
+                o->draw(*spriteRenderer);
             }
 
             // Draw grass
-            grass->setUniforms();
-            grass->draw();
+            grass->draw(*spriteRenderer);
 
-            // Draw user
-            user->setUniforms();
-            user->draw();
+            // Draw player
+            user->draw(*spriteRenderer);
 
             // Draw score
             string score = "Score: " + std::to_string(scoreCount);
@@ -423,25 +409,19 @@ void Engine::render() {
             // Draw background
             spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
 
-            shapeShader.use();
-
             // Draw obstacles
-            for (const unique_ptr<Rect>& o : topObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : topObst) {
+                o->draw(*spriteRenderer);
             }
-            for (const unique_ptr<Rect>& o : bottomObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : bottomObst) {
+                o->draw(*spriteRenderer);
             }
 
             // Draw grass
-            grass->setUniforms();
-            grass->draw();
+            grass->draw(*spriteRenderer);
 
-            // Draw user
-            user->setUniforms();
-            user->draw();
+            // Draw player
+            user->draw(*spriteRenderer);
 
             // Draw score
             string score = "Score: " + std::to_string(scoreCount);
@@ -456,25 +436,21 @@ void Engine::render() {
             // Draw background
             spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
 
-            shapeShader.use();
-
             // Draw obstacles
-            for (const unique_ptr<Rect>& o : topObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : topObst) {
+                o->draw(*spriteRenderer);
             }
-            for (const unique_ptr<Rect>& o : bottomObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : bottomObst) {
+                o->draw(*spriteRenderer);
             }
 
             // Draw grass
-            grass->setUniforms();
-            grass->draw();
+            grass->draw(*spriteRenderer);
 
-            // Draw user
-            user->setUniforms();
-            user->draw();
+            // Draw player
+            user->draw(*spriteRenderer);
+
+            shapeShader.use();
 
             // Draw rectangle shape for the score box
             scoreBox->setUniforms();
@@ -512,25 +488,21 @@ void Engine::render() {
             // Draw background
             spriteRenderer->drawSprite(resourceManager->getTexture("background"), glm::vec2(width/2, height/2), glm::vec2(width, height), glm::vec3(1.0f, 1.0f, 1.0f));
 
-            shapeShader.use();
-
             // Draw obstacles
-            for (const unique_ptr<Rect>& o : topObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : topObst) {
+                o->draw(*spriteRenderer);
             }
-            for (const unique_ptr<Rect>& o : bottomObst) {
-                o->setUniforms();
-                o->draw();
+            for (const unique_ptr<Obstacle>& o : bottomObst) {
+                o->draw(*spriteRenderer);
             }
 
             // Draw grass
-            grass->setUniforms();
-            grass->draw();
+            grass->draw(*spriteRenderer);
 
-            // Draw user
-            user->setUniforms();
-            user->draw();
+            // Draw player
+            user->draw(*spriteRenderer);
+
+            shapeShader.use();
 
             // Draw rectangle shape for the score box
             scoreBox->setUniforms();

@@ -17,6 +17,9 @@
 #include "resources/spriteRenderer.h"
 #include "shapes/rect.h"
 #include "game-classes/guiManager.h"
+#include "game-classes/gameObject.h"
+#include "game-classes/player.h"
+#include "game-classes/obstacle.h"
 
 using std::vector, std::pair, std::unique_ptr, std::make_unique,
       glm::ortho, glm::mat4, glm::vec3, glm::vec;
@@ -62,11 +65,12 @@ private:
     Shader textShader;
     Shader spriteShader;
 
-    // Shapes
-    unique_ptr<Rect> user;
-    unique_ptr<Rect> grass;
-    vector<unique_ptr<Rect>> topObst;
-    vector<unique_ptr<Rect>> bottomObst;
+    // Sprites + shapes
+    unique_ptr<Player> user;
+    unique_ptr<GameObject> grass;
+    vector<unique_ptr<Obstacle>> topObst;
+    vector<unique_ptr<Obstacle>> bottomObst;
+
     unique_ptr<Rect> scoreBox;
     unique_ptr<Rect> leaderboardButton;
     unique_ptr<Rect> restartButton;
@@ -76,14 +80,6 @@ private:
     bool mousePressedLastFrame = false;
     bool userJumpedThisFrame = false;
     bool userJumpedLastFrame = false;
-    // TODO: move to player class
-    bool hasBounced = false;
-
-    // TODO: move to player class
-    // Physics variables
-    float vertSpeed = 0.0f; // verticle speed
-    float jumpSpeed = 350.0f; // verticle speed when jumping
-    float fallingConstant = -1500.0f; // gravity (pulls user down)
 
 public:
     // Game state screens

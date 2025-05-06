@@ -23,7 +23,7 @@ void Player::reset(float width, float height) {
     // Reset player bounced variable
     hasBounced = false;
     // Reset score
-    scoreCount = 0;
+    // scoreCount = 0;
 }
 
 bool Player::reactToCollision(const GameObject& other) {
