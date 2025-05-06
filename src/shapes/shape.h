@@ -125,7 +125,6 @@ class Shape {
         void setBlue(float b);
         void setOpacity(float a);
 
-
         // --------------------------------------------------------
         // Collision functions
         // --------------------------------------------------------
@@ -145,12 +144,12 @@ class Shape {
 protected:
         /// @brief Shader used to draw all abstract shapes.
         /// @note This will need to be a pointer for custom shaders.
-        Shader & shader;
+        Shader& shader;
 
         /// @brief The position of the shape
         vec2 pos;
 
-        //
+        /// @brief The size of the shape
         vec2 size;
 
         /// @brief The VAO of the shape

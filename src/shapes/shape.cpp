@@ -1,6 +1,6 @@
 #include "shape.h"
 
-Shape::Shape(Shader &shader, glm::vec2 pos, glm::vec2 size, color c) :
+Shape::Shape(Shader& shader, glm::vec2 pos, glm::vec2 size, color c) :
     shader(shader), pos(pos), size(size), fill(c) {}
 
 Shape::Shape(Shape const& other) :
@@ -46,7 +46,6 @@ void Shape::setUniforms() const {
     // The size of the shape is scaled by the model matrix to make the shape larger or smaller.
     model = scale(model, vec3(size, 1.0f));
 
-    // TODO: Change to spriteColor instead of shapeColor
     // Set the model matrix and color uniform variables in the shader
     this->shader.setMatrix4("model", model);
     this->shader.setVector4f("shapeColor", fill.vec);
@@ -72,9 +71,9 @@ void Shape::setSize(vec2 size) { this->size = size; }
 void Shape::setSizeX(float x)  { size.x = x; }
 void Shape::setSizeY(float y)  { size.y = y; }
 
-void move(vec2 deltaPos);
-void moveX(float deltaWidth);
-void moveY(float deltaHeight);
+void Shape::changePos(vec2 deltaPos)        { pos += deltaPos; }
+void Shape::changeWidth(float deltaWidth)   { size.x += deltaWidth; }
+void Shape::changeHeight(float deltaHeight) { size.y += deltaHeight; }
 
 // Getters
 vec2 Shape::getPos() const      { return pos; }
