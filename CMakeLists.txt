@@ -157,3 +157,8 @@ add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} ${PROJECT_HEADERS}
 target_include_directories(${PROJECT_NAME} PRIVATE imgui imgui/backends imgui/misc/cpp)
 # Include libraries
 target_link_libraries(${PROJECT_NAME} PRIVATE glfw glm freetype cpr nlohmann_json stb_image)
+
+# Copy resource folder to build directory (for textures to work)
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/res $<TARGET_FILE_DIR:${PROJECT_NAME}>/res)
